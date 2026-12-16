@@ -1,0 +1,16 @@
+# Proposed dependencies; update as implementation progresses.
+pandas
+numpy
+scikit-learn
+spacy
+nltk
+sentence-transformers
+PyMuPDF
+python-docx
+streamlit
+plotly
+matplotlib
+seaborn
+pytest
+python-dotenv
+PyYAML
