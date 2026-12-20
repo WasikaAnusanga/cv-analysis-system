@@ -1,0 +1,38 @@
+{
+  "job_id": "JD002",
+  "job_title": "Data Analyst",
+  "company_name": "Gamage Recruiters",
+  "employment_type": "Full-time",
+  "job_description": "We are seeking a Data Analyst to collect, clean, analyse, and interpret business data to support evidence-based decision-making. The ideal candidate should be proficient in SQL, Excel, Python, and data visualisation tools, with the ability to communicate analytical findings clearly.",
+  "required_skills": [
+    "SQL",
+    "Microsoft Excel",
+    "Python",
+    "Data Cleaning",
+    "Data Analysis",
+    "Power BI"
+  ],
+  "preferred_skills": [
+    "Tableau",
+    "Pandas",
+    "Statistical Analysis",
+    "Data Visualisation"
+  ],
+  "education_requirements": [
+    "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+  ],
+  "minimum_experience_years": 1,
+  "preferred_certifications": [
+    "Microsoft Certified: Power BI Data Analyst Associate",
+    "Google Data Analytics Professional Certificate"
+  ],
+  "responsibilities": [
+    "Collect, clean, and validate data from multiple sources",
+    "Analyse datasets to identify trends and patterns",
+    "Develop dashboards and reports using Power BI",
+    "Write SQL queries to retrieve and manipulate data",
+    "Use Python for data analysis and preprocessing",
+    "Present analytical findings to stakeholders"
+  ],
+  "dataset_type": "synthetic"
+}

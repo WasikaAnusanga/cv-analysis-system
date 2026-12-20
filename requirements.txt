@@ -5,7 +5,7 @@ scikit-learn
 spacy
 nltk
 sentence-transformers
-PyMuPDF
+PyMuPDF>=1.24.3
 python-docx
 streamlit
 plotly
@@ -14,3 +14,5 @@ seaborn
 pytest
 python-dotenv
 PyYAML
+jsonschema
+ipykernel

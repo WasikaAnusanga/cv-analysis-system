@@ -1,0 +1,25 @@
+NIMALI FERNANDO
+Software Engineer
+Email: nimali.fernando@example.com
+Phone: +94 77 000 0002
+Location: Galle, Sri Lanka
+PROFESSIONAL SUMMARY
+Software Engineer with 3 years of experience. Skilled in Python, Java and SQL.
+TECHNICAL SKILLS
+Core Skills Python, Java, SQL
+Tools & Methods Git, REST APIs, Object-Oriented Programming
+Additional Skills Docker, AWS, Agile Development
+WORK EXPERIENCE
+Junior Software Engineer
+Ceylon Insight Partners (Fictional Company)
+January 2023 – December 2025
+Built automation scripts and application features using Python.
+Developed backend modules in Java.
+Wrote SQL queries to retrieve and manage data.
+Used Git for version control and code collaboration.
+EDUCATION
+Bachelor of Science in Information Technology
+Sample Institute of Technology (Fictional Institution)
+2020 – 2023
+CERTIFICATIONS
+AWS Certified Cloud Practitioner (Synthetic Sample Credential)

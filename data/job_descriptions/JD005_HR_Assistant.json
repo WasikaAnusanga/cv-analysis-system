@@ -1,0 +1,39 @@
+{
+  "job_id": "JD005",
+  "job_title": "HR Assistant",
+  "company_name": "Gamage Recruiters",
+  "employment_type": "Full-time",
+  "job_description": "We are seeking an HR Assistant to support recruitment coordination, employee record management, onboarding, and daily human resources administration. The ideal candidate should have strong organisational, communication, and administrative skills, with the ability to handle confidential information professionally.",
+  "required_skills": [
+    "Recruitment Coordination",
+    "Microsoft Excel",
+    "Communication",
+    "HR Administration",
+    "Employee Records Management",
+    "Microsoft Word"
+  ],
+  "preferred_skills": [
+    "HRIS",
+    "Payroll Administration",
+    "Onboarding",
+    "Microsoft PowerPoint",
+    "Time Management"
+  ],
+  "education_requirements": [
+    "Bachelor's degree or diploma in Human Resource Management, Business Administration, Management, or a related field"
+  ],
+  "minimum_experience_years": 0,
+  "preferred_certifications": [
+    "CIPM HRM Qualification",
+    "SHRM Certified Professional"
+  ],
+  "responsibilities": [
+    "Assist with recruitment scheduling and candidate communication",
+    "Maintain and update employee records and HR databases",
+    "Support employee onboarding and documentation",
+    "Prepare HR reports using Microsoft Excel",
+    "Assist with daily HR administrative activities",
+    "Maintain confidentiality of employee information"
+  ],
+  "dataset_type": "synthetic"
+}

@@ -1,0 +1,33 @@
+candidate_id,job_id,evidenced_required_skills,not_evidenced_required_skills,evidence_notes
+C001,JD001,Python|Java|SQL|Git|REST APIs|Object-Oriented Programming,,6 of 6 required skills explicitly stated (strong CV)
+C001,JD002,SQL|Python,Microsoft Excel|Data Cleaning|Data Analysis|Power BI,"2 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C001,JD004,Python|SQL,Machine Learning|Statistical Analysis|Data Preprocessing|Pandas,"2 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C002,JD001,Python|SQL|REST APIs,Java|Git|Object-Oriented Programming,3 of 6 required skills explicitly stated (partial CV)
+C002,JD002,SQL|Python,Microsoft Excel|Data Cleaning|Data Analysis|Power BI,"2 of 6 required skills explicitly stated (partial CV, cross-role pair)"
+C003,JD001,Object-Oriented Programming,Python|Java|SQL|Git|REST APIs,1 of 6 required skills explicitly stated (weak CV)
+C004,JD001,Python|Java|SQL|REST APIs|Object-Oriented Programming,Git,"5 of 6 required skills explicitly stated (tricky CV); 'Git' appears only as 'currently learning', so it is not counted as evidenced"
+C005,JD002,SQL|Microsoft Excel|Python|Data Cleaning|Data Analysis|Power BI,,6 of 6 required skills explicitly stated (strong CV)
+C005,JD003,Microsoft Excel|SQL,Requirements Gathering|Business Process Modelling|Stakeholder Management|Business Analysis,"2 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C005,JD004,Python|SQL|Pandas,Machine Learning|Statistical Analysis|Data Preprocessing,"3 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C006,JD002,SQL|Python|Data Analysis,Microsoft Excel|Data Cleaning|Power BI,3 of 6 required skills explicitly stated (partial CV)
+C006,JD004,Python|SQL|Pandas,Machine Learning|Statistical Analysis|Data Preprocessing,"3 of 6 required skills explicitly stated (partial CV, cross-role pair)"
+C007,JD002,Power BI,SQL|Microsoft Excel|Python|Data Cleaning|Data Analysis,1 of 6 required skills explicitly stated (weak CV)
+C008,JD002,SQL|Microsoft Excel|Python|Data Analysis|Power BI,Data Cleaning,"5 of 6 required skills explicitly stated (tricky CV); 'Data Cleaning' appears only as 'currently learning', so it is not counted as evidenced"
+C009,JD002,SQL|Microsoft Excel|Power BI,Python|Data Cleaning|Data Analysis,"3 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C009,JD003,Requirements Gathering|Business Process Modelling|Stakeholder Management|Microsoft Excel|SQL|Business Analysis,,6 of 6 required skills explicitly stated (strong CV)
+C009,JD005,Microsoft Excel,Recruitment Coordination|Communication|HR Administration|Employee Records Management|Microsoft Word,"1 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C010,JD003,Requirements Gathering|Stakeholder Management|SQL,Business Process Modelling|Microsoft Excel|Business Analysis,3 of 6 required skills explicitly stated (partial CV)
+C011,JD003,Business Analysis,Requirements Gathering|Business Process Modelling|Stakeholder Management|Microsoft Excel|SQL,1 of 6 required skills explicitly stated (weak CV)
+C012,JD003,Requirements Gathering|Business Process Modelling|Stakeholder Management|SQL|Business Analysis,Microsoft Excel,"5 of 6 required skills explicitly stated (tricky CV); 'Microsoft Excel' appears only as 'currently learning', so it is not counted as evidenced"
+C013,JD001,Python|SQL,Java|Git|REST APIs|Object-Oriented Programming,"2 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C013,JD002,SQL|Python,Microsoft Excel|Data Cleaning|Data Analysis|Power BI,"2 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C013,JD004,Python|Machine Learning|Statistical Analysis|SQL|Data Preprocessing|Pandas,,6 of 6 required skills explicitly stated (strong CV)
+C014,JD004,Python|Statistical Analysis|Data Preprocessing,Machine Learning|SQL|Pandas,3 of 6 required skills explicitly stated (partial CV)
+C015,JD004,Pandas,Python|Machine Learning|Statistical Analysis|SQL|Data Preprocessing,1 of 6 required skills explicitly stated (weak CV)
+C016,JD004,Python|Machine Learning|Statistical Analysis|Data Preprocessing|Pandas,SQL,"5 of 6 required skills explicitly stated (tricky CV); 'SQL' appears only as 'currently learning', so it is not counted as evidenced"
+C017,JD002,Microsoft Excel,SQL|Python|Data Cleaning|Data Analysis|Power BI,"1 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C017,JD003,Microsoft Excel,Requirements Gathering|Business Process Modelling|Stakeholder Management|SQL|Business Analysis,"1 of 6 required skills explicitly stated (strong CV, cross-role pair)"
+C017,JD005,Recruitment Coordination|Microsoft Excel|Communication|HR Administration|Employee Records Management|Microsoft Word,,6 of 6 required skills explicitly stated (strong CV)
+C018,JD005,Recruitment Coordination|Communication|Employee Records Management,Microsoft Excel|HR Administration|Microsoft Word,3 of 6 required skills explicitly stated (partial CV)
+C019,JD005,Microsoft Word,Recruitment Coordination|Microsoft Excel|Communication|HR Administration|Employee Records Management,1 of 6 required skills explicitly stated (weak CV)
+C020,JD005,Recruitment Coordination|Microsoft Excel|Communication|Employee Records Management|Microsoft Word,HR Administration,"5 of 6 required skills explicitly stated (tricky CV); 'HR Administration' appears only as 'currently learning', so it is not counted as evidenced"

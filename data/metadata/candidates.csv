@@ -1,0 +1,26 @@
+candidate_id,job_role,cv_file_name,file_format,dataset_type,scenario,expected_parse_status
+C001,Software Engineer,C001_Software_Engineer.docx,docx,synthetic,strong,success
+C002,Software Engineer,C002_Software_Engineer.pdf,pdf,synthetic,partial,success
+C003,Software Engineer,C003_Software_Engineer.docx,docx,synthetic,weak,success
+C004,Software Engineer,C004_Software_Engineer.pdf,pdf,synthetic,tricky,success
+C005,Data Analyst,C005_Data_Analyst.docx,docx,synthetic,strong,success
+C006,Data Analyst,C006_Data_Analyst.pdf,pdf,synthetic,partial,success
+C007,Data Analyst,C007_Data_Analyst.docx,docx,synthetic,weak,success
+C008,Data Analyst,C008_Data_Analyst.pdf,pdf,synthetic,tricky,success
+C009,Business Analyst,C009_Business_Analyst.docx,docx,synthetic,strong,success
+C010,Business Analyst,C010_Business_Analyst.pdf,pdf,synthetic,partial,success
+C011,Business Analyst,C011_Business_Analyst.docx,docx,synthetic,weak,success
+C012,Business Analyst,C012_Business_Analyst.pdf,pdf,synthetic,tricky,success
+C013,Data Scientist,C013_Data_Scientist.docx,docx,synthetic,strong,success
+C014,Data Scientist,C014_Data_Scientist.pdf,pdf,synthetic,partial,success
+C015,Data Scientist,C015_Data_Scientist.docx,docx,synthetic,weak,success
+C016,Data Scientist,C016_Data_Scientist.pdf,pdf,synthetic,tricky,success
+C017,HR Assistant,C017_HR_Assistant.docx,docx,synthetic,strong,success
+C018,HR Assistant,C018_HR_Assistant.pdf,pdf,synthetic,partial,success
+C019,HR Assistant,C019_HR_Assistant.docx,docx,synthetic,weak,success
+C020,HR Assistant,C020_HR_Assistant.pdf,pdf,synthetic,tricky,success
+C021,Software Engineer,C021_Scanned_Image_CV.pdf,pdf,synthetic_edge_case,edge_case,empty
+C022,Software Engineer,C022_Corrupted_CV.pdf,pdf,synthetic_edge_case,edge_case,failed
+C023,Software Engineer,C023_Empty_CV.docx,docx,synthetic_edge_case,edge_case,failed
+C024,Software Engineer,C024_Unsupported_CV.txt,txt,synthetic_edge_case,edge_case,failed
+C025,Software Engineer,C025_Password_Protected_CV.pdf,pdf,synthetic_edge_case,edge_case,failed

@@ -1,0 +1,6 @@
+job_id,job_title,jd_file_name,dataset_type
+JD001,Software Engineer,JD001_Software_Engineer.json,synthetic
+JD002,Data Analyst,JD002_Data_Analyst.json,synthetic
+JD003,Business Analyst,JD003_Business_Analyst.json,synthetic
+JD004,Data Scientist,JD004_Data_Scientist.json,synthetic
+JD005,HR Assistant,JD005_HR_Assistant.json,synthetic

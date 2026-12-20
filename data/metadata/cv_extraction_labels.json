@@ -1,0 +1,498 @@
+{
+  "C001": {
+    "job_role": "Software Engineer",
+    "skills": [
+      "Python",
+      "Java",
+      "SQL",
+      "MySQL",
+      "Git",
+      "GitHub",
+      "REST APIs",
+      "Object-Oriented Programming",
+      "Docker",
+      "Unit Testing"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Information Technology",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Cloud Practitioner"
+    ],
+    "experience": [
+      {
+        "job_title": "Junior Software Engineer",
+        "company": "Lanka Digital Solutions (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C002": {
+    "job_role": "Software Engineer",
+    "skills": [
+      "Python",
+      "SQL",
+      "REST APIs",
+      "Docker",
+      "AWS"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Information Technology",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "job_title": "Junior Software Engineer",
+        "company": "Ceylon Insight Partners (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C003": {
+    "job_role": "Software Engineer",
+    "skills": [
+      "Object-Oriented Programming"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Information Technology",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [],
+    "total_experience_years": 0
+  },
+  "C004": {
+    "job_role": "Software Engineer",
+    "skills": [
+      "Python",
+      "Java",
+      "SQL",
+      "REST APIs",
+      "Object-Oriented Programming",
+      "Docker"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Information Technology",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Cloud Practitioner"
+    ],
+    "experience": [
+      {
+        "job_title": "Junior Software Engineer",
+        "company": "Blue Lagoon Consulting (Fictional Company)",
+        "years": 3
+      }
+    ],
+    "total_experience_years": 3
+  },
+  "C005": {
+    "job_role": "Data Analyst",
+    "skills": [
+      "SQL",
+      "Microsoft Excel",
+      "Python",
+      "Data Cleaning",
+      "Data Analysis",
+      "Power BI",
+      "Pandas",
+      "Tableau",
+      "Data Visualisation"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Statistics",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "Microsoft Certified: Power BI Data Analyst Associate"
+    ],
+    "experience": [
+      {
+        "job_title": "Data Analyst",
+        "company": "Lanka Digital Solutions (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C006": {
+    "job_role": "Data Analyst",
+    "skills": [
+      "SQL",
+      "Python",
+      "Data Analysis",
+      "Pandas",
+      "Tableau"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Statistics",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "job_title": "Data Analyst",
+        "company": "Island Data Systems (Fictional Company)",
+        "years": 1
+      }
+    ],
+    "total_experience_years": 1
+  },
+  "C007": {
+    "job_role": "Data Analyst",
+    "skills": [
+      "Power BI"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Statistics",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [],
+    "total_experience_years": 0
+  },
+  "C008": {
+    "job_role": "Data Analyst",
+    "skills": [
+      "SQL",
+      "Microsoft Excel",
+      "Python",
+      "Data Analysis",
+      "Power BI",
+      "Pandas"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Statistics",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "Microsoft Certified: Power BI Data Analyst Associate"
+    ],
+    "experience": [
+      {
+        "job_title": "Data Analyst",
+        "company": "Serendib Tech Labs (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C009": {
+    "job_role": "Business Analyst",
+    "skills": [
+      "Requirements Gathering",
+      "Business Process Modelling",
+      "Stakeholder Management",
+      "Microsoft Excel",
+      "SQL",
+      "Business Analysis",
+      "Power BI",
+      "Jira",
+      "UML"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Business Administration",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "ECBA"
+    ],
+    "experience": [
+      {
+        "job_title": "Business Analyst",
+        "company": "Blue Lagoon Consulting (Fictional Company)",
+        "years": 3
+      }
+    ],
+    "total_experience_years": 3
+  },
+  "C010": {
+    "job_role": "Business Analyst",
+    "skills": [
+      "Requirements Gathering",
+      "Stakeholder Management",
+      "SQL",
+      "Power BI",
+      "Jira"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Business Administration",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "job_title": "Business Analyst",
+        "company": "Lanka Digital Solutions (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C011": {
+    "job_role": "Business Analyst",
+    "skills": [
+      "Business Analysis"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Business Administration",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [],
+    "total_experience_years": 0
+  },
+  "C012": {
+    "job_role": "Business Analyst",
+    "skills": [
+      "Requirements Gathering",
+      "Business Process Modelling",
+      "Stakeholder Management",
+      "SQL",
+      "Business Analysis",
+      "Power BI"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Business Administration",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "ECBA"
+    ],
+    "experience": [
+      {
+        "job_title": "Business Analyst",
+        "company": "Ceylon Insight Partners (Fictional Company)",
+        "years": 3
+      }
+    ],
+    "total_experience_years": 3
+  },
+  "C013": {
+    "job_role": "Data Scientist",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "Statistical Analysis",
+      "SQL",
+      "Data Preprocessing",
+      "Pandas",
+      "Scikit-learn",
+      "TensorFlow",
+      "Data Visualisation"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Data Science",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "IBM Data Science Professional Certificate"
+    ],
+    "experience": [
+      {
+        "job_title": "Junior Data Scientist",
+        "company": "Serendib Tech Labs (Fictional Company)",
+        "years": 3
+      }
+    ],
+    "total_experience_years": 3
+  },
+  "C014": {
+    "job_role": "Data Scientist",
+    "skills": [
+      "Python",
+      "Statistical Analysis",
+      "Data Preprocessing",
+      "Scikit-learn",
+      "TensorFlow"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Data Science",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "job_title": "Junior Data Scientist",
+        "company": "Blue Lagoon Consulting (Fictional Company)",
+        "years": 2
+      }
+    ],
+    "total_experience_years": 2
+  },
+  "C015": {
+    "job_role": "Data Scientist",
+    "skills": [
+      "Pandas"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Data Science",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [],
+    "total_experience_years": 0
+  },
+  "C016": {
+    "job_role": "Data Scientist",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "Statistical Analysis",
+      "Data Preprocessing",
+      "Pandas",
+      "Scikit-learn"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Science in Data Science",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "IBM Data Science Professional Certificate"
+    ],
+    "experience": [
+      {
+        "job_title": "Junior Data Scientist",
+        "company": "Island Data Systems (Fictional Company)",
+        "years": 3
+      }
+    ],
+    "total_experience_years": 3
+  },
+  "C017": {
+    "job_role": "HR Assistant",
+    "skills": [
+      "Recruitment Coordination",
+      "Microsoft Excel",
+      "Communication",
+      "HR Administration",
+      "Employee Records Management",
+      "Microsoft Word",
+      "HRIS",
+      "Onboarding",
+      "Time Management"
+    ],
+    "education": [
+      {
+        "degree": "Diploma in Human Resource Management",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "CIPM HRM Qualification"
+    ],
+    "experience": [
+      {
+        "job_title": "HR Assistant",
+        "company": "Ceylon Insight Partners (Fictional Company)",
+        "years": 1
+      }
+    ],
+    "total_experience_years": 1
+  },
+  "C018": {
+    "job_role": "HR Assistant",
+    "skills": [
+      "Recruitment Coordination",
+      "Communication",
+      "Employee Records Management",
+      "HRIS",
+      "Onboarding"
+    ],
+    "education": [
+      {
+        "degree": "Diploma in Human Resource Management",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "job_title": "HR Assistant",
+        "company": "Serendib Tech Labs (Fictional Company)",
+        "years": 1
+      }
+    ],
+    "total_experience_years": 1
+  },
+  "C019": {
+    "job_role": "HR Assistant",
+    "skills": [
+      "Microsoft Word"
+    ],
+    "education": [
+      {
+        "degree": "Diploma in Human Resource Management",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [],
+    "experience": [],
+    "total_experience_years": 0
+  },
+  "C020": {
+    "job_role": "HR Assistant",
+    "skills": [
+      "Recruitment Coordination",
+      "Microsoft Excel",
+      "Communication",
+      "Employee Records Management",
+      "Microsoft Word",
+      "HRIS"
+    ],
+    "education": [
+      {
+        "degree": "Diploma in Human Resource Management",
+        "institution": "Sample Institute of Technology (Fictional Institution)"
+      }
+    ],
+    "certifications": [
+      "CIPM HRM Qualification"
+    ],
+    "experience": [
+      {
+        "job_title": "HR Assistant",
+        "company": "Lanka Digital Solutions (Fictional Company)",
+        "years": 1
+      }
+    ],
+    "total_experience_years": 1
+  }
+}

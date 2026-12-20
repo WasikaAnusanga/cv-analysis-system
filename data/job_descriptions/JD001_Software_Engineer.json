@@ -1,0 +1,37 @@
+{
+  "job_id": "JD001",
+  "job_title": "Software Engineer",
+  "company_name": "Gamage Recruiters",
+  "employment_type": "Full-time",
+  "job_description": "We are seeking a Software Engineer to design, develop, test, and maintain software applications. The ideal candidate should have experience in programming, database management, version control, and collaborative software development.",
+  "required_skills": [
+    "Python",
+    "Java",
+    "SQL",
+    "Git",
+    "REST APIs",
+    "Object-Oriented Programming"
+  ],
+  "preferred_skills": [
+    "Docker",
+    "AWS",
+    "Agile Development",
+    "Unit Testing"
+  ],
+  "education_requirements": [
+    "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+  ],
+  "minimum_experience_years": 2,
+  "preferred_certifications": [
+    "AWS Certified Cloud Practitioner"
+  ],
+  "responsibilities": [
+    "Design and develop software applications",
+    "Write clean, maintainable, and reusable code",
+    "Develop and integrate REST APIs",
+    "Work with relational databases",
+    "Collaborate with cross-functional development teams",
+    "Participate in code reviews and software testing"
+  ],
+  "dataset_type": "synthetic"
+}

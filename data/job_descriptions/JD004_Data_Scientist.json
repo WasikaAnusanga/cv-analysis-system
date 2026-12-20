@@ -1,0 +1,39 @@
+{
+  "job_id": "JD004",
+  "job_title": "Data Scientist",
+  "company_name": "Gamage Recruiters",
+  "employment_type": "Full-time",
+  "job_description": "We are seeking a Data Scientist to analyse complex datasets, develop predictive models, and generate actionable insights to support business decisions. The ideal candidate should have experience in machine learning, statistical analysis, Python programming, and data preprocessing.",
+  "required_skills": [
+    "Python",
+    "Machine Learning",
+    "Statistical Analysis",
+    "SQL",
+    "Data Preprocessing",
+    "Pandas"
+  ],
+  "preferred_skills": [
+    "Scikit-learn",
+    "TensorFlow",
+    "PyTorch",
+    "Deep Learning",
+    "Data Visualisation"
+  ],
+  "education_requirements": [
+    "Bachelor's degree in Data Science, Computer Science, Statistics, Mathematics, Artificial Intelligence, or a related field"
+  ],
+  "minimum_experience_years": 2,
+  "preferred_certifications": [
+    "IBM Data Science Professional Certificate",
+    "Google Advanced Data Analytics Professional Certificate"
+  ],
+  "responsibilities": [
+    "Collect, clean, and preprocess structured datasets",
+    "Perform exploratory data analysis and statistical modelling",
+    "Develop and evaluate machine learning models",
+    "Identify trends and patterns in complex datasets",
+    "Communicate analytical findings to stakeholders",
+    "Collaborate with engineering teams to support model deployment"
+  ],
+  "dataset_type": "synthetic"
+}
