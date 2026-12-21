@@ -1,0 +1,58 @@
+{
+  "dataset": "20 synthetic CVs used during development (not held-out)",
+  "labelled_cvs": 20,
+  "metrics_micro": {
+    "skills_raw": {
+      "tp": 105,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9906,
+      "f1": 0.9953
+    },
+    "skills_normalized": {
+      "tp": 105,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "education": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "experience": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "certifications": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "total_experience_exact_matches": 20,
+  "skill_label_differences": [
+    {
+      "candidate_id": "C001",
+      "missing_raw": [
+        "GitHub"
+      ],
+      "extra_raw": [],
+      "missing_normalized": [],
+      "extra_normalized": []
+    }
+  ]
+}

@@ -1,1 +1,152 @@
-{}
+{
+  "Python": [
+    "Python"
+  ],
+  "Java": [
+    "Java"
+  ],
+  "SQL": [
+    "SQL"
+  ],
+  "Git": [
+    "Git",
+    "GitHub"
+  ],
+  "REST APIs": [
+    "REST APIs",
+    "RESTful APIs"
+  ],
+  "Object-Oriented Programming": [
+    "Object-Oriented Programming",
+    "OOP"
+  ],
+  "Microsoft Excel": [
+    "Microsoft Excel",
+    "MS Excel",
+    "Excel"
+  ],
+  "Data Cleaning": [
+    "Data Cleaning",
+    "Data Cleansing"
+  ],
+  "Data Analysis": [
+    "Data Analysis",
+    "Data Analytics"
+  ],
+  "Power BI": [
+    "Power BI"
+  ],
+  "Pandas": [
+    "Pandas"
+  ],
+  "Requirements Gathering": [
+    "Requirements Gathering",
+    "Requirements Elicitation"
+  ],
+  "Business Process Modelling": [
+    "Business Process Modelling",
+    "Business Process Modeling"
+  ],
+  "Stakeholder Management": [
+    "Stakeholder Management",
+    "Stakeholder Engagement"
+  ],
+  "Business Analysis": [
+    "Business Analysis"
+  ],
+  "Machine Learning": [
+    "Machine Learning",
+    "ML"
+  ],
+  "Statistical Analysis": [
+    "Statistical Analysis",
+    "Statistical Modelling"
+  ],
+  "Data Preprocessing": [
+    "Data Preprocessing",
+    "Data Pre-processing"
+  ],
+  "Recruitment Coordination": [
+    "Recruitment Coordination",
+    "Recruitment Support"
+  ],
+  "Communication": [
+    "Communication",
+    "Communication Skills"
+  ],
+  "HR Administration": [
+    "HR Administration",
+    "HR Administrative Support"
+  ],
+  "Employee Records Management": [
+    "Employee Records Management",
+    "Employee Records Maintenance"
+  ],
+  "Microsoft Word": [
+    "Microsoft Word",
+    "MS Word"
+  ],
+  "Docker": [
+    "Docker"
+  ],
+  "AWS": [
+    "AWS",
+    "Amazon Web Services"
+  ],
+  "Agile Development": [
+    "Agile Development"
+  ],
+  "Unit Testing": [
+    "Unit Testing"
+  ],
+  "Tableau": [
+    "Tableau"
+  ],
+  "Data Visualisation": [
+    "Data Visualisation",
+    "Data Visualization"
+  ],
+  "Jira": [
+    "Jira"
+  ],
+  "Agile Methodology": [
+    "Agile Methodology"
+  ],
+  "UML": [
+    "UML"
+  ],
+  "Scikit-learn": [
+    "Scikit-learn",
+    "scikit learn",
+    "sklearn"
+  ],
+  "TensorFlow": [
+    "TensorFlow"
+  ],
+  "PyTorch": [
+    "PyTorch"
+  ],
+  "Deep Learning": [
+    "Deep Learning"
+  ],
+  "HRIS": [
+    "HRIS"
+  ],
+  "Payroll Administration": [
+    "Payroll Administration"
+  ],
+  "Onboarding": [
+    "Onboarding"
+  ],
+  "Microsoft PowerPoint": [
+    "Microsoft PowerPoint",
+    "MS PowerPoint",
+    "PowerPoint"
+  ],
+  "Time Management": [
+    "Time Management"
+  ],
+  "MySQL": [
+    "MySQL"
+  ]
+}
