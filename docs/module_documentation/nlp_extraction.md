@@ -58,9 +58,15 @@ python -m pytest -q
 python scripts/check_extraction.py
 ```
 
-The supplied dataset has 20 text-based CVs, 5 invalid/edge-case CVs and 32 CV-JD labelled pairs. The 20 CVs were used to develop and check the extraction rules. The 32 pairs are for matching, not 32 independent extraction CVs. At implementation time, 20 parsed and extracted successfully, 1 was empty, and 4 failed parsing (handled without extraction). Part 2 tests: 60 passed (including 25 parser-handoff cases). Entire current repository test suite: 157 passed. See `nlp_development_results.json` for measured micro-averaged results.
+The supplied dataset has 20 text-based CVs, 5 invalid/edge-case CVs and 32 CV-JD labelled pairs. The 20 CVs were used to develop and check the extraction rules. The 32 pairs are for matching, not 32 independent extraction CVs. At implementation time, 20 parsed and extracted successfully, 1 was empty, and 4 failed parsing (handled without extraction). After the context-filter review fixes, Part 2 tests: 87 passed (including 25 parser-handoff cases and 27 new regression cases). Entire current repository test suite: 184 passed. The parser/extraction batch and development metrics were rerun; the measured metrics were unchanged. See `nlp_development_results.json` for measured micro-averaged results.
 
 The existing `accepted_skill_forms.json` maps GitHub to Git, but C001's extraction ground truth lists both Git and GitHub separately. This implementation follows the accepted-form canonical policy: one Git entry, evidence can contain both aliases. The metrics script reports both exact raw labels and normalized labels; it never alters the source labels. Raw skill precision 1.0, recall 0.9906, F1 0.9953; normalized skill precision, recall and F1 1.0. Education, experience and certification exact-entry development scores are 1.0; total years matches 20/20. These are development-set results only, not evidence of performance on unseen CVs. Confirm the canonicalization policy with the dataset and matching teams. No claim is made about end-to-end matching metrics, which belong to the next groups.
+
+## Context-filter review fixes
+
+- Bare “learning” is distinguished from compound terms such as Machine Learning, Deep Learning, reinforcement learning and e-learning. Explicit learning cues still suppress unacquired skills. Wrapped learning phrases and unfinished cues are tested.
+- “Without” suppresses skills only when followed by a recognized absence phrase (e.g. “without prior experience in”), not ordinary phrases such as “without supervision”. Direct or differently phrased negation outside the recognized patterns can still be missed.
+- The notebook is distributed with cleared outputs and execution counts. Clear outputs again before committing any locally executed notebook.
 
 ## Limitations and recommended next tests
 

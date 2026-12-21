@@ -32,11 +32,17 @@ def _context(text, start, end):
     # Use the local clause before the match for learning/negation detection.
     prefix = text[left:start]
     clause = re.split(r"[.!?;]|\b(?:but|however)\b", prefix, flags=re.I)[-1]
-    # A learning cue on the immediately preceding wrapped line may introduce this line.
-    if left and not prefix.strip():
+    # Carry an unfinished cue across a wrapped list, or reconnect a wrapped
+    # compound such as "Machine\nLearning and Python". Do not cross a
+    # clause boundary on the current line.
+    if left and clause == prefix:
         prev = text[text.rfind("\n", 0, left - 1) + 1:left - 1]
-        if non_evidence(prev) and not re.search(r"[.!?;]\s*$", prev):
-            clause = prev + " " + clause
+        if not re.search(r"[.!?;]\s*$", prev):
+            cue = non_evidence(prev + " ")
+            unfinished = re.search(r"\b(?:learning|studying|pursuing|exploring|with|in|of|to|used)\s*:?\s*$", prev, re.I)
+            wrapped_learning = re.match(r"\s*learning\b", prefix, re.I)
+            if (cue and (not prefix.strip() or unfinished)) or wrapped_learning:
+                clause = prev + " " + clause
     return excerpt, clause
 
 

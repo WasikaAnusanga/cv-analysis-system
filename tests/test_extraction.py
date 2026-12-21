@@ -54,6 +54,48 @@ def test_non_evidenced_skills(phrase, expected):
     assert set(actual) == expected
 
 
+@pytest.mark.parametrize("phrase,expected", [
+    ("Skilled in Machine Learning and Python.", {"Machine Learning", "Python"}),
+    ("Skilled in Deep Learning and Python.", {"Deep Learning", "Python"}),
+    ("MACHINE   LEARNING, SQL", {"Machine Learning", "SQL"}),
+    ("Machine Learning and Deep Learning and Python", {"Machine Learning", "Deep Learning", "Python"}),
+    ("Machine Learning\nPython and SQL", {"Machine Learning", "Python", "SQL"}),
+    ("Machine\nLearning and Python", {"Machine Learning", "Python"}),
+    ("Currently learning Machine\nLearning and Python", set()),
+    ("Learning\nPython and SQL", set()),
+    ("Built dashboards without supervision using Power BI.", {"Power BI"}),
+    ("Worked without assistance using Python and SQL.", {"Python", "SQL"}),
+    ("Currently learning Machine Learning and Python.", set()),
+    ("Learning Python and SQL.", set()),
+    ("Studying Python.", set()),
+    ("Without experience in Python or SQL.", set()),
+    ("Without any prior knowledge of Python, but skilled in Java.", {"Java"}),
+    ("Without exposure to Python; experienced in SQL.", {"SQL"}),
+    ("Without proficiency with Python.", set()),
+    ("Without skills in Python.", set()),
+    ("Currently learning\nMachine Learning and Python", set()),
+    ("Interested in Deep Learning, but experienced in Python.", {"Python"}),
+])
+def test_context_filter_regressions(phrase, expected):
+    actual, source = extract_skills({"summary": phrase})
+    assert set(actual) == expected
+    assert set(source) == expected
+    assert all(ev["text"] in phrase for values in source.values() for ev in values)
+
+
+@pytest.mark.parametrize("modifier", ["reinforcement", "transfer", "supervised", "unsupervised", "statistical", "e-"])
+def test_other_learning_compounds_do_not_suppress_known_skills(modifier):
+    phrase = f"Worked on {modifier}{'' if modifier.endswith('-') else ' '}learning using Python."
+    actual, _ = extract_skills({"projects": phrase})
+    assert actual == ["Python"]
+
+
+def test_machine_learning_certification_not_filtered():
+    names, source = extract_certifications("Machine Learning Certificate\nCurrently pursuing AWS certification")
+    assert names == ["Machine Learning Certificate"]
+    assert source["Machine Learning Certificate"][0]["text"] == "Machine Learning Certificate"
+
+
 def test_positive_evidence_elsewhere_not_erased():
     skills, sources = extract_skills({"summary": "Currently learning Git.", "experience": "Used Git for version control."})
     assert skills == ["Git"]
