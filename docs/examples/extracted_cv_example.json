@@ -1,0 +1,195 @@
+{
+  "candidate_id": "C001",
+  "source_file": "C001_Software_Engineer.docx",
+  "status": "success",
+  "error": null,
+  "skills": [
+    "Python",
+    "Java",
+    "SQL",
+    "MySQL",
+    "Git",
+    "REST APIs",
+    "Object-Oriented Programming",
+    "Docker",
+    "Unit Testing"
+  ],
+  "skill_evidence": {
+    "Python": [
+      {
+        "section": "skills",
+        "text": "Programming Languages: Python, Java"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      },
+      {
+        "section": "experience",
+        "text": "Developed and maintained web applications using Python and Java."
+      }
+    ],
+    "Java": [
+      {
+        "section": "skills",
+        "text": "Programming Languages: Python, Java"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      },
+      {
+        "section": "experience",
+        "text": "Developed and maintained web applications using Python and Java."
+      }
+    ],
+    "SQL": [
+      {
+        "section": "skills",
+        "text": "Database Management: SQL, MySQL"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      },
+      {
+        "section": "experience",
+        "text": "Used SQL queries to retrieve and manage application data."
+      },
+      {
+        "section": "projects",
+        "text": "Implemented REST APIs and SQL database integration."
+      }
+    ],
+    "MySQL": [
+      {
+        "section": "skills",
+        "text": "Database Management: SQL, MySQL"
+      }
+    ],
+    "Git": [
+      {
+        "section": "skills",
+        "text": "Version Control: Git, GitHub"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      },
+      {
+        "section": "experience",
+        "text": "Collaborated with developers using Git for version control."
+      },
+      {
+        "section": "projects",
+        "text": "Used Git for collaborative development."
+      }
+    ],
+    "REST APIs": [
+      {
+        "section": "skills",
+        "text": "API Development: REST APIs"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      },
+      {
+        "section": "experience",
+        "text": "Designed and integrated REST APIs for internal applications."
+      },
+      {
+        "section": "projects",
+        "text": "Implemented REST APIs and SQL database integration."
+      }
+    ],
+    "Object-Oriented Programming": [
+      {
+        "section": "skills",
+        "text": "Software Development: Object-Oriented Programming"
+      },
+      {
+        "section": "summary",
+        "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+      }
+    ],
+    "Docker": [
+      {
+        "section": "skills",
+        "text": "Additional Skills: Docker, Unit Testing"
+      }
+    ],
+    "Unit Testing": [
+      {
+        "section": "skills",
+        "text": "Additional Skills: Docker, Unit Testing"
+      },
+      {
+        "section": "experience",
+        "text": "Participated in code reviews and unit testing."
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Sample Institute of Technology (Fictional Institution)",
+      "dates": "2020 – 2023",
+      "evidence": [
+        {
+          "section": "education",
+          "text": "Bachelor of Science in Information Technology"
+        },
+        {
+          "section": "education",
+          "text": "Sample Institute of Technology (Fictional Institution)"
+        },
+        {
+          "section": "education",
+          "text": "2020 – 2023"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "Junior Software Engineer",
+      "company": "Lanka Digital Solutions (Fictional Company)",
+      "dates": "January 2024 – December 2025",
+      "years": 2.0,
+      "evidence": [
+        {
+          "section": "experience",
+          "text": "Junior Software Engineer"
+        },
+        {
+          "section": "experience",
+          "text": "Lanka Digital Solutions (Fictional Company)"
+        },
+        {
+          "section": "experience",
+          "text": "January 2024 – December 2025"
+        }
+      ]
+    }
+  ],
+  "total_experience_years": 2.0,
+  "total_experience_evidence": [
+    {
+      "section": "experience",
+      "text": "January 2024 – December 2025"
+    }
+  ],
+  "certifications": [
+    "AWS Certified Cloud Practitioner"
+  ],
+  "certification_evidence": {
+    "AWS Certified Cloud Practitioner": [
+      {
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner (Synthetic Sample Credential)"
+      }
+    ]
+  },
+  "warnings": []
+}
