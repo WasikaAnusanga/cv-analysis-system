@@ -1,21 +1,32 @@
-"""Streamlit entry point for the CV analysis prototype."""
+"""Streamlit entry point for the CV analysis application."""
 
 import hashlib
 import html
 import json
 from pathlib import Path
 import sys
+from typing import Any
 
-import plotly.graph_objects as go
 import streamlit as st
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from app.adapter import analyze_candidate, parse_required_skills
+from app.adapter import (
+    analyze_candidate,
+    build_candidate_summary,
+    load_sample_jds,
+    parse_required_skills,
+)
 from app.components.presentation import (
+    build_batch_evidence_csv,
+    build_comparison_coverage_chart,
+    build_comparison_rows,
     build_evidence_csv,
+    build_single_skill_chart,
+    build_skill_matrix_chart,
+    format_coverage_percent,
     inject_styles,
     render_analysis_warnings,
     render_explainability_report,
@@ -24,6 +35,7 @@ from app.components.presentation import (
 )
 from app.mock_data import MOCK_ANALYSIS, MOCK_JOB_DESCRIPTION, MOCK_REQUIRED_SKILLS
 from src.cv_parser import parse_bytes
+from src.cv_parser.parser import assign_candidate_ids
 from src.information_extraction import extract_information
 
 
@@ -77,6 +89,8 @@ def clear_inputs() -> None:
         "uploaded_preferred_skills",
         "uploaded_profile",
         "uploaded_profile_key",
+        "uploaded_profiles_cache",
+        f"jd_preset_{input_key_counter}",
         f"uploaded_cv_{upload_key_counter}",
         f"sample_job_description_{input_key_counter}",
         f"sample_job_title_{input_key_counter}",
@@ -101,6 +115,345 @@ def clear_inputs() -> None:
     st.session_state["input_key_counter"] = input_key_counter + 1
 
 
+def apply_jd_preset(presets_by_label: dict[str, dict[str, Any]], counter: int) -> None:
+    """Populate sidebar JD fields when a sample JD preset is selected."""
+    selected = st.session_state.get(f"jd_preset_{counter}")
+    preset = presets_by_label.get(selected)
+    if not preset:
+        return
+    st.session_state[f"job_title_{counter}"] = str(preset.get("job_title") or "")
+    st.session_state[f"job_id_{counter}"] = str(preset.get("job_id") or "")
+    st.session_state[f"jd_text_{counter}"] = str(preset.get("job_description") or "")
+    st.session_state[f"skills_text_{counter}"] = ", ".join(
+        preset.get("required_skills") or []
+    )
+    st.session_state[f"preferred_skills_text_{counter}"] = ", ".join(
+        preset.get("preferred_skills") or []
+    )
+    st.session_state[f"minimum_experience_{counter}"] = float(
+        preset.get("minimum_experience_years") or 0.0
+    )
+    st.session_state[f"education_requirements_{counter}"] = ", ".join(
+        preset.get("education_requirements") or []
+    )
+    st.session_state[f"preferred_certifications_{counter}"] = ", ".join(
+        preset.get("preferred_certifications") or []
+    )
+    clear_analysis_state()
+
+
+def _process_uploaded_file(
+    uploaded_file: Any,
+    candidate_id: str,
+    cache: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], str | None]:
+    """Validate, parse, and extract information from one uploaded CV."""
+    filename = uploaded_file.name
+    suffix = Path(filename).suffix.lower()
+    if suffix not in {".pdf", ".docx"}:
+        message = f"Unsupported file type '{suffix or 'unknown'}'. Please choose a PDF or DOCX file."
+        profile = {
+            "candidate_id": candidate_id,
+            "source_file": filename,
+            "status": "failed",
+            "error": message,
+            "skills": [],
+            "skill_evidence": {},
+            "education": [],
+            "experience": [],
+            "total_experience_years": None,
+            "total_experience_evidence": [],
+            "certifications": [],
+            "certification_evidence": {},
+            "warnings": [message],
+        }
+        return profile, message
+
+    file_bytes = uploaded_file.getvalue()
+    if not file_bytes:
+        message = "This file is empty. Please choose a non-empty PDF or DOCX file."
+        profile = {
+            "candidate_id": candidate_id,
+            "source_file": filename,
+            "status": "empty",
+            "error": message,
+            "skills": [],
+            "skill_evidence": {},
+            "education": [],
+            "experience": [],
+            "total_experience_years": None,
+            "total_experience_evidence": [],
+            "certifications": [],
+            "certification_evidence": {},
+            "warnings": [message],
+        }
+        return profile, message
+
+    if len(file_bytes) > 10 * 1024 * 1024:
+        message = (
+            "This file is larger than the parser's 10 MB limit. "
+            "Please choose a smaller file."
+        )
+        profile = {
+            "candidate_id": candidate_id,
+            "source_file": filename,
+            "status": "failed",
+            "error": message,
+            "skills": [],
+            "skill_evidence": {},
+            "education": [],
+            "experience": [],
+            "total_experience_years": None,
+            "total_experience_evidence": [],
+            "certifications": [],
+            "certification_evidence": {},
+            "warnings": [message],
+        }
+        return profile, message
+
+    cache_key = hashlib.sha256(
+        candidate_id.encode("utf-8") + b"\0" + filename.encode("utf-8") + b"\0" + file_bytes
+    ).hexdigest()
+    if cache_key not in cache:
+        parsed = parse_bytes(file_bytes, filename, candidate_id=candidate_id)
+        cache[cache_key] = extract_information(parsed)
+    return cache[cache_key], None
+
+
+def _build_analyzed_record(
+    profile: dict[str, Any],
+    candidate_summary: dict[str, str],
+    data_label: str,
+    jd_payload: dict[str, Any],
+    required_skills: list[str],
+    preferred_skills: list[str],
+    validation_message: str | None = None,
+) -> dict[str, Any]:
+    """Run matching + explainability for one candidate profile."""
+    analysis = analyze_candidate(
+        profile,
+        jd_payload,
+        required_skills,
+        preferred_skills,
+    )
+    return {
+        "profile": profile,
+        "candidate_summary": candidate_summary,
+        "data_label": data_label,
+        "source_file": profile.get("source_file") or "N/A",
+        "validation_message": validation_message,
+        "matching_result": analysis["matching"],
+        "explainability_report": analysis["explainability"],
+    }
+
+
+def _render_candidate_dashboard(
+    record: dict[str, Any],
+    mode: str,
+    is_dark: bool,
+    key_prefix: str = "single",
+) -> None:
+    """Render detailed summary, chart, skill pills, evidence, and downloads for one CV."""
+    profile = record["profile"]
+    candidate_summary = record["candidate_summary"]
+    data_label = record["data_label"]
+    matching_result = record["matching_result"]
+    explainability_report = record["explainability_report"]
+    coverage = matching_result["coverage"]
+
+    if mode != "Sample preview":
+        st.caption(
+            f"Source file: {profile.get('source_file') or 'N/A'} · Processed locally"
+        )
+        if profile.get("status") != "success":
+            st.warning(
+                profile.get("error")
+                or "The file could not be parsed. Try another PDF or DOCX file."
+            )
+        if profile.get("warnings"):
+            with st.expander("Parsing and extraction notes"):
+                for warning in profile["warnings"]:
+                    st.write(f"- {warning}")
+
+    if mode == "Sample preview":
+        candidate_items = [
+            ("Candidate", candidate_summary.get("Candidate", "N/A")),
+            (
+                "Role",
+                candidate_summary.get(
+                    "Role", candidate_summary.get("Current role", "N/A")
+                ),
+            ),
+            ("Experience", candidate_summary.get("Experience", "N/A")),
+            ("Education", candidate_summary.get("Education", "N/A")),
+            ("Location", candidate_summary.get("Location", "N/A")),
+            ("Certifications", candidate_summary.get("Certifications", "N/A")),
+        ]
+    else:
+        candidate_items = list(candidate_summary.items())
+
+    st.markdown("### Candidate overview")
+    if mode == "Sample preview":
+        st.caption("Candidate summary and evidence are illustrative sample values.")
+    for start in (0, 3):
+        kpi_columns = st.columns(3)
+        for column, (label, value) in zip(kpi_columns, candidate_items[start : start + 3]):
+            with column:
+                st.markdown(
+                    f"""
+                    <div class="kpi-card">
+                      <div class="kpi-label">{html.escape(label)}</div>
+                      <div class="kpi-value">{html.escape(str(value))}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+    st.markdown("### JD Matching coverage")
+    st.caption(
+        "Coverage reports evidenced skills against confirmed requirements. "
+        "It is decision support only, not a suitability score or ranking."
+    )
+    st.caption(
+        f"Decision mode: {explainability_report['decision_mode']} · "
+        "Coverage is descriptive decision support only."
+    )
+    required_evidenced = matching_result["evidenced_required_skills"]
+    required_gaps = matching_result["not_evidenced_required_skills"]
+    preferred_evidenced = matching_result["evidenced_preferred_skills"]
+    preferred_gaps = matching_result["not_evidenced_preferred_skills"]
+
+    coverage_groups = (
+        (
+            "Required",
+            coverage["confirmed_required_count"],
+            coverage["evidenced_required_count"],
+            coverage["missing_required_count"],
+            coverage["required_skill_coverage"],
+        ),
+        (
+            "Preferred",
+            coverage["confirmed_preferred_count"],
+            coverage["evidenced_preferred_count"],
+            max(
+                0,
+                coverage["confirmed_preferred_count"]
+                - coverage["evidenced_preferred_count"],
+            ),
+            coverage["preferred_skill_coverage"],
+        ),
+    )
+    coverage_columns = st.columns(2)
+    for column, (label, total, evidenced_count, missing_count, value) in zip(
+        coverage_columns, coverage_groups
+    ):
+        with column:
+            st.markdown(
+                f"""
+                <div class="kpi-card">
+                  <div class="kpi-label">{label} skill coverage</div>
+                  <div class="kpi-value">{html.escape(format_coverage_percent(value))}</div>
+                  <div>{evidenced_count} evidenced · {missing_count} not evidenced · {total} confirmed</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    figure = build_single_skill_chart(
+        required_evidenced,
+        required_gaps,
+        preferred_evidenced,
+        preferred_gaps,
+        is_dark=is_dark,
+    )
+    st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
+
+    skill_columns = st.columns(2)
+    skill_groups = (
+        (
+            "Required",
+            matching_result["confirmed_required_skills"],
+            required_evidenced,
+            required_gaps,
+        ),
+        (
+            "Preferred",
+            matching_result["confirmed_preferred_skills"],
+            preferred_evidenced,
+            preferred_gaps,
+        ),
+    )
+    for column, (label, confirmed, evidenced, gaps) in zip(
+        skill_columns, skill_groups
+    ):
+        with column:
+            st.markdown(f"#### {label} skills")
+            st.markdown("**Confirmed**")
+            render_skill_pills(confirmed, "confirmed")
+            st.markdown("**Evidence found**")
+            render_skill_pills(evidenced, "matched")
+            st.markdown("**Not evidenced**")
+            render_skill_pills(gaps, "missing")
+
+    st.markdown("### JD reference context")
+    render_reference_context(matching_result["reference_context"], profile)
+    render_analysis_warnings(
+        matching_result["warnings"],
+        explainability_report["warnings"],
+    )
+
+    st.markdown("### Explainability report")
+    st.caption(f"Export label: {data_label}. Evidence is quoted from the CV.")
+    render_explainability_report(explainability_report)
+
+    with st.expander("Matching metadata and review notes"):
+        st.json(
+            {
+                "candidate_id": matching_result["candidate_id"],
+                "job_id": matching_result["job_id"],
+                "job_title": matching_result["job_title"],
+                "cv_status": matching_result["cv_status"],
+                "reference_context": matching_result["reference_context"],
+                "warnings": matching_result["warnings"],
+                "decision_mode": coverage["decision_mode"],
+            }
+        )
+
+    export_payload = {
+        "data_label": data_label,
+        "candidate_summary": candidate_summary,
+        "matching_result": matching_result,
+        "explainability_report": explainability_report,
+    }
+    json_content = json.dumps(export_payload, indent=2, ensure_ascii=False)
+    csv_content = build_evidence_csv(export_payload)
+    sample_prefix = "sample" if mode == "Sample preview" else "extracted"
+    cid_slug = (
+        ""
+        if key_prefix == "single"
+        else f"_{(matching_result.get('candidate_id') or 'candidate').lower()}"
+    )
+    json_col, csv_col = st.columns(2)
+    with json_col:
+        st.download_button(
+            f"Download {sample_prefix} JSON",
+            data=json_content,
+            file_name=f"{sample_prefix}{cid_slug}_evidence_report.json",
+            mime="application/json",
+            key=f"{key_prefix}_download_json",
+            use_container_width=True,
+        )
+    with csv_col:
+        st.download_button(
+            f"Download {sample_prefix} CSV",
+            data=csv_content,
+            file_name=f"{sample_prefix}{cid_slug}_evidence_report.csv",
+            mime="text/csv",
+            key=f"{key_prefix}_download_csv",
+            use_container_width=True,
+        )
+
+
 st.sidebar.markdown("## Analysis setup")
 st.sidebar.caption("Choose a preview source and provide role requirements.")
 st.sidebar.button("Reset / clear inputs", on_click=clear_inputs, use_container_width=True)
@@ -113,19 +466,36 @@ mode = st.sidebar.radio(
 
 upload_key_counter = st.session_state.setdefault("upload_key_counter", 0)
 input_key_counter = st.session_state.setdefault("input_key_counter", 0)
-uploaded_file = None
+uploaded_files: list[Any] = []
 validation_message = None
 
 if mode == "Upload a CV":
-    uploaded_file = st.sidebar.file_uploader(
-        "Upload a CV (.pdf or .docx)",
+    uploaded_selection = st.sidebar.file_uploader(
+        "Upload CV(s) (.pdf or .docx)",
         type=None,
+        accept_multiple_files=True,
         key=f"uploaded_cv_{upload_key_counter}",
         on_change=clear_analysis_state,
-        help="PDF and DOCX are accepted and processed locally. Unsupported files will be rejected.",
+        help="Upload one or more PDF or DOCX CVs. Files are processed locally; unsupported or unreadable files are flagged individually.",
     )
-    if uploaded_file is None:
+    uploaded_files = list(uploaded_selection or [])
+    if not uploaded_files:
         st.sidebar.caption("Select a PDF or DOCX before analyzing.")
+
+    sample_jds = load_sample_jds()
+    if sample_jds:
+        presets_by_label = {
+            f"{jd.get('job_id', 'JD')} · {jd.get('job_title', 'Untitled')}": jd
+            for jd in sample_jds
+        }
+        st.sidebar.selectbox(
+            "Load sample JD preset (optional)",
+            ["Custom (manual entry)", *presets_by_label.keys()],
+            key=f"jd_preset_{input_key_counter}",
+            on_change=apply_jd_preset,
+            args=(presets_by_label, input_key_counter),
+            help="Optionally prefill the JD fields below from the repository sample JDs, then edit or confirm them.",
+        )
 
 with st.sidebar.form("analysis_setup_form", clear_on_submit=False):
     if mode == "Sample preview":
@@ -233,67 +603,59 @@ with st.sidebar.form("analysis_setup_form", clear_on_submit=False):
         "Analyze CV",
         type="primary",
         use_container_width=True,
-        disabled=mode == "Upload a CV" and uploaded_file is None,
+        disabled=mode == "Upload a CV" and not uploaded_files,
     )
 
-if analyze_clicked and mode == "Upload a CV" and uploaded_file is None:
+if analyze_clicked and mode == "Upload a CV" and not uploaded_files:
     st.sidebar.warning("Upload a PDF or DOCX before analyzing.")
 elif analyze_clicked:
-    profile = None
-    candidate_summary = None
-    upload_filename = None
+    entries: list[dict[str, Any]] = []
+    upload_filename: str | None = None
 
     if mode == "Sample preview":
         profile = MOCK_ANALYSIS["profile"]
         candidate_summary = MOCK_ANALYSIS["candidate_summary"]
         data_label = "Mock/sample evidence (illustrative)"
+        entries.append(
+            {
+                "profile": profile,
+                "candidate_summary": candidate_summary,
+                "data_label": data_label,
+                "validation_message": None,
+            }
+        )
     else:
         data_label = "Extracted CV evidence"
-        if uploaded_file is None:
-            validation_message = "Please upload a PDF or DOCX before analyzing."
+        cache = st.session_state.setdefault("uploaded_profiles_cache", {})
+        assigned_ids = assign_candidate_ids([file.name for file in uploaded_files])
+        batch_key_hash = hashlib.sha256(
+            b"\0".join(
+                f"{cid}:{file.name}".encode("utf-8") + b":" + file.getvalue()
+                for cid, file in zip(assigned_ids, uploaded_files)
+            )
+        ).hexdigest()
+
+        for cid, uploaded_file in zip(assigned_ids, uploaded_files):
+            profile, file_validation_msg = _process_uploaded_file(
+                uploaded_file, cid, cache
+            )
+            entries.append(
+                {
+                    "profile": profile,
+                    "candidate_summary": build_candidate_summary(profile),
+                    "data_label": data_label,
+                    "validation_message": file_validation_msg,
+                }
+            )
+
+        if len(entries) == 1:
+            validation_message = entries[0]["validation_message"]
+            upload_filename = uploaded_files[0].name
         else:
-            upload_filename = uploaded_file.name
-            suffix = Path(upload_filename).suffix.lower()
-            if suffix not in {".pdf", ".docx"}:
-                validation_message = "Unsupported file type. Please choose a PDF or DOCX file."
-            else:
-                file_bytes = uploaded_file.getvalue()
-                if not file_bytes:
-                    validation_message = (
-                        "This file is empty. Please choose a non-empty PDF or DOCX file."
-                    )
-                elif len(file_bytes) > 10 * 1024 * 1024:
-                    validation_message = (
-                        "This file is larger than the parser's 10 MB limit. "
-                        "Please choose a smaller file."
-                    )
-                else:
-                    profile_key = hashlib.sha256(
-                        upload_filename.encode("utf-8") + b"\0" + file_bytes
-                    ).hexdigest()
-                    if st.session_state.get("uploaded_profile_key") != profile_key:
-                        parsed = parse_bytes(file_bytes, upload_filename)
-                        st.session_state["uploaded_profile"] = extract_information(parsed)
-                        st.session_state["uploaded_profile_key"] = profile_key
-                    profile = st.session_state["uploaded_profile"]
-                    experience = profile.get("experience") or []
-                    education = profile.get("education") or []
-                    years = profile.get("total_experience_years")
-                    years_evidence = profile.get("total_experience_evidence") or []
-                    candidate_summary = {
-                        "Candidate": profile.get("candidate_id") or "N/A",
-                        "Role": experience[0].get("job_title") if experience else "N/A",
-                        "Experience": (
-                            f"{years:g} years"
-                            if years is not None and years_evidence
-                            else "N/A"
-                        ),
-                        "Education": education[0].get("degree") if education else "N/A",
-                        "Location": "N/A",
-                        "Certifications": (
-                            ", ".join(profile.get("certifications") or []) or "N/A"
-                        ),
-                    }
+            upload_filename = ", ".join(file.name for file in uploaded_files)
+
+        st.session_state["uploaded_profile"] = entries[0]["profile"]
+        st.session_state["uploaded_profile_key"] = batch_key_hash
 
     analyzed_inputs = {
         "mode": mode,
@@ -311,8 +673,7 @@ elif analyze_clicked:
     st.session_state["last_analyzed_inputs"] = analyzed_inputs
     st.session_state["analysis_state"] = {
         "mode": mode,
-        "profile": profile,
-        "candidate_summary": candidate_summary,
+        "entries": entries,
         "data_label": data_label,
         "validation_message": validation_message,
         "inputs": analyzed_inputs,
@@ -322,9 +683,7 @@ analysis_state = st.session_state.get("analysis_state")
 if analysis_state and analysis_state["mode"] != mode:
     analysis_state = None
 
-profile = analysis_state.get("profile") if analysis_state else None
-candidate_summary = analysis_state.get("candidate_summary") if analysis_state else None
-data_label = analysis_state.get("data_label") if analysis_state else None
+entries = analysis_state.get("entries", []) if analysis_state else []
 validation_message = (
     analysis_state.get("validation_message") if analysis_state else None
 )
@@ -340,14 +699,16 @@ if analysis_state:
 
 if mode == "Sample preview":
     status_label = "Mock Sample Data"
-elif analysis_state and profile is not None:
+elif analysis_state and len(entries) > 1:
+    ok_count = sum(1 for item in entries if item["profile"].get("status") == "success")
+    status_label = f"{ok_count}/{len(entries)} CVs Parsed · Local"
+elif analysis_state and len(entries) == 1 and not validation_message:
     status_label = "Uploaded CV · Local Parse"
 elif validation_message:
     status_label = "Upload needs attention"
 else:
     status_label = "Awaiting CV"
 
-header_status = status_label
 st.markdown(
     f"""
     <header class="dashboard-header">
@@ -356,7 +717,7 @@ st.markdown(
         <h1>CV Analysis System</h1>
         <p>Evidence-based matching · No suitability score or ranking.</p>
       </div>
-      <span class="status-pill">{html.escape(header_status)}</span>
+      <span class="status-pill">{html.escape(status_label)}</span>
     </header>
     """,
     unsafe_allow_html=True,
@@ -367,248 +728,176 @@ if analysis_state is None:
         "Complete the CV and role inputs in the sidebar, then click Analyze CV. "
         "Sample data will only appear after you analyze the sample preview."
     )
-elif validation_message:
+elif len(entries) == 1 and validation_message:
     st.warning(validation_message)
     st.info("Correct the CV upload issue in the sidebar, then click Analyze CV again.")
-elif mode == "Sample preview":
-    st.info("Sample data only — candidate details, evidence, and coverage below are illustrative.")
 else:
-    st.caption(
-        f"Source file: {profile.get('source_file') or analysis_state['inputs']['cv_filename']} "
-        "· Processed locally"
-    )
-    if profile.get("status") != "success":
-        st.warning(
-            profile.get("error")
-            or "The file could not be parsed. Try another PDF or DOCX file."
+    if mode == "Sample preview":
+        st.info(
+            "Sample data only — candidate details, evidence, and coverage below are illustrative."
         )
-    if profile.get("warnings"):
-        with st.expander("Parsing and extraction notes"):
-            for warning in profile["warnings"]:
-                st.write(f"- {warning}")
 
-if profile is not None:
     required_skills = parse_required_skills(required_text)
     preferred_skills = parse_required_skills(preferred_text)
-    analysis = analyze_candidate(
-        profile,
-        {
-            "job_id": job_id.strip(),
-            "job_title": job_title.strip(),
-            "required_skills": required_skills,
-            "preferred_skills": preferred_skills,
-            "minimum_experience_years": (
-                minimum_experience if minimum_experience > 0 else None
-            ),
-            "education_requirements": parse_required_skills(education_text),
-            "preferred_certifications": parse_required_skills(certification_text),
-        },
-        required_skills,
-        preferred_skills,
-    )
-    matching_result = analysis["matching"]
-    explainability_report = analysis["explainability"]
-    coverage = matching_result["coverage"]
+    jd_payload = {
+        "job_id": job_id.strip(),
+        "job_title": job_title.strip(),
+        "required_skills": required_skills,
+        "preferred_skills": preferred_skills,
+        "minimum_experience_years": (
+            minimum_experience if minimum_experience > 0 else None
+        ),
+        "education_requirements": parse_required_skills(education_text),
+        "preferred_certifications": parse_required_skills(certification_text),
+    }
 
-    if mode == "Sample preview":
-        candidate_items = [
-            ("Candidate", candidate_summary.get("Candidate", "N/A")),
-            ("Role", candidate_summary.get("Role", candidate_summary.get("Current role", "N/A"))),
-            ("Experience", candidate_summary.get("Experience", "N/A")),
-            ("Education", candidate_summary.get("Education", "N/A")),
-            ("Location", candidate_summary.get("Location", "N/A")),
-            ("Certifications", candidate_summary.get("Certifications", "N/A")),
-        ]
+    analyzed_records = [
+        _build_analyzed_record(
+            entry["profile"],
+            entry["candidate_summary"],
+            entry["data_label"],
+            jd_payload,
+            required_skills,
+            preferred_skills,
+            validation_message=entry.get("validation_message"),
+        )
+        for entry in entries
+    ]
+    is_dark = st.get_option("theme.base") == "dark"
+
+    if len(analyzed_records) == 1:
+        _render_candidate_dashboard(
+            analyzed_records[0],
+            mode=mode,
+            is_dark=is_dark,
+            key_prefix="single",
+        )
     else:
-        candidate_items = list(candidate_summary.items())
-
-    st.markdown("### Candidate overview")
-    if mode == "Sample preview":
-        st.caption("Candidate summary and evidence are illustrative sample values.")
-    for start in (0, 3):
-        kpi_columns = st.columns(3)
-        for column, (label, value) in zip(kpi_columns, candidate_items[start : start + 3]):
-            with column:
-                st.markdown(
-                    f"""
-                    <div class="kpi-card">
-                      <div class="kpi-label">{html.escape(label)}</div>
-                      <div class="kpi-value">{html.escape(str(value))}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
-    st.markdown("### JD Matching coverage")
-    st.caption(
-        "Coverage reports evidenced skills against confirmed requirements. "
-        "It is decision support only, not a suitability score or ranking."
-    )
-    st.caption(
-        f"Decision mode: {explainability_report['decision_mode']} · "
-        "Coverage is descriptive decision support only."
-    )
-    required_evidenced = matching_result["evidenced_required_skills"]
-    required_gaps = matching_result["not_evidenced_required_skills"]
-    preferred_evidenced = matching_result["evidenced_preferred_skills"]
-    preferred_gaps = matching_result["not_evidenced_preferred_skills"]
-
-    def coverage_label(value):
-        return f"{value:.0%}" if isinstance(value, (int, float)) else str(value)
-
-    coverage_groups = (
-        (
-            "Required",
-            coverage["confirmed_required_count"],
-            coverage["evidenced_required_count"],
-            coverage["missing_required_count"],
-            coverage["required_skill_coverage"],
-        ),
-        (
-            "Preferred",
-            coverage["confirmed_preferred_count"],
-            coverage["evidenced_preferred_count"],
-            max(
-                0,
-                coverage["confirmed_preferred_count"]
-                - coverage["evidenced_preferred_count"],
-            ),
-            coverage["preferred_skill_coverage"],
-        ),
-    )
-    coverage_columns = st.columns(2)
-    for column, (label, total, evidenced_count, missing_count, value) in zip(
-        coverage_columns, coverage_groups
-    ):
-        with column:
-            st.markdown(
-                f"""
-                <div class="kpi-card">
-                  <div class="kpi-label">{label} skill coverage</div>
-                  <div class="kpi-value">{html.escape(coverage_label(value))}</div>
-                  <div>{evidenced_count} evidenced · {missing_count} not evidenced · {total} confirmed</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+        success_count = sum(
+            1 for rec in analyzed_records if rec["profile"].get("status") == "success"
+        )
+        issue_count = len(analyzed_records) - success_count
+        if issue_count:
+            st.warning(
+                f"{success_count} of {len(analyzed_records)} uploaded files parsed successfully; "
+                f"{issue_count} file(s) could not be fully parsed and require manual review."
+            )
+        else:
+            st.success(
+                f"All {len(analyzed_records)} uploaded CVs parsed and analyzed locally."
             )
 
-    counts = [
-        len(required_evidenced),
-        len(required_gaps),
-        len(preferred_evidenced),
-        len(preferred_gaps),
-    ]
-    labels = [
-        "Required · evidenced",
-        "Required · not evidenced",
-        "Preferred · evidenced",
-        "Preferred · not evidenced",
-    ]
-    chart_color = "#334155" if st.get_option("theme.base") != "dark" else "#e2e8f0"
-    figure = go.Figure(
-        go.Bar(
-            x=counts,
-            y=labels,
-            orientation="h",
-            marker=dict(color=["#21856f", "#d39a36", "#21856f", "#d39a36"]),
-            text=counts,
-            textposition="outside",
-            cliponaxis=False,
-        )
-    )
-    figure.update_layout(
-        height=190,
-        margin=dict(l=12, r=40, t=8, b=34),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color=chart_color, size=11),
-        showlegend=False,
-        xaxis=dict(
-            title="Number of skills",
-            range=[0, max(1, max(counts, default=0)) * 1.3],
-            dtick=1,
-            showgrid=True,
-            gridcolor="rgba(128, 128, 128, 0.18)",
-            zeroline=False,
-        ),
-        yaxis=dict(title=None, autorange="reversed", showgrid=False),
-    )
-    st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
-
-    skill_columns = st.columns(2)
-    skill_groups = (
-        (
-            "Required",
-            matching_result["confirmed_required_skills"],
-            required_evidenced,
-            required_gaps,
-        ),
-        (
-            "Preferred",
-            matching_result["confirmed_preferred_skills"],
-            preferred_evidenced,
-            preferred_gaps,
-        ),
-    )
-    for column, (label, confirmed, evidenced, gaps) in zip(
-        skill_columns, skill_groups
-    ):
-        with column:
-            st.markdown(f"#### {label} skills")
-            st.markdown("**Confirmed**")
-            render_skill_pills(confirmed, "confirmed")
-            st.markdown("**Evidence found**")
-            render_skill_pills(evidenced, "matched")
-            st.markdown("**Not evidenced**")
-            render_skill_pills(gaps, "missing")
-
-    st.markdown("### JD reference context")
-    render_reference_context(matching_result["reference_context"], profile)
-    render_analysis_warnings(
-        matching_result["warnings"],
-        explainability_report["warnings"],
-    )
-
-    st.markdown("### Explainability report")
-    st.caption(f"Export label: {data_label}. Evidence is quoted from the CV.")
-    render_explainability_report(explainability_report)
-
-    with st.expander("Matching metadata and review notes"):
-        st.json(
-            {
-                "candidate_id": matching_result["candidate_id"],
-                "job_id": matching_result["job_id"],
-                "job_title": matching_result["job_title"],
-                "cv_status": matching_result["cv_status"],
-                "reference_context": matching_result["reference_context"],
-                "warnings": matching_result["warnings"],
-                "decision_mode": coverage["decision_mode"],
-            }
+        comparison_tab, detail_tab = st.tabs(
+            ["Candidate Comparison", "Candidate Details"]
         )
 
-    export_payload = {
-        "data_label": data_label,
-        "candidate_summary": candidate_summary,
-        "matching_result": matching_result,
-        "explainability_report": explainability_report,
-    }
-    json_content = json.dumps(export_payload, indent=2, ensure_ascii=False)
-    csv_content = build_evidence_csv(export_payload)
-    sample_prefix = "sample" if mode == "Sample preview" else "extracted"
-    json_col, csv_col = st.columns(2)
-    with json_col:
-        st.download_button(
-            f"Download {sample_prefix} JSON",
-            data=json_content,
-            file_name=f"{sample_prefix}_evidence_report.json",
-            mime="application/json",
-            use_container_width=True,
-        )
-    with csv_col:
-        st.download_button(
-            f"Download {sample_prefix} CSV",
-            data=csv_content,
-            file_name=f"{sample_prefix}_evidence_report.csv",
-            mime="text/csv",
-            use_container_width=True,
-        )
+        with comparison_tab:
+            st.markdown("### Batch summary & comparison")
+            st.caption(
+                "Side-by-side skill coverage across uploaded CVs. "
+                "Decision support only — candidates are not ranked or scored."
+            )
+            batch_cols = st.columns(4)
+            batch_metrics = (
+                ("Uploaded files", len(analyzed_records)),
+                ("Parsed successfully", success_count),
+                ("Needs attention", issue_count),
+                (
+                    "Confirmed required skills",
+                    analyzed_records[0]["matching_result"]["coverage"][
+                        "confirmed_required_count"
+                    ],
+                ),
+            )
+            for column, (label, value) in zip(batch_cols, batch_metrics):
+                with column:
+                    st.markdown(
+                        f"""
+                        <div class="kpi-card">
+                          <div class="kpi-label">{html.escape(label)}</div>
+                          <div class="kpi-value">{html.escape(str(value))}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+            comparison_rows = build_comparison_rows(analyzed_records)
+            st.dataframe(comparison_rows, use_container_width=True, hide_index=True)
+
+            st.markdown("### Coverage comparison chart")
+            comparison_fig = build_comparison_coverage_chart(
+                analyzed_records, is_dark=is_dark
+            )
+            st.plotly_chart(
+                comparison_fig, width="stretch", config={"displayModeBar": False}
+            )
+
+            matrix_fig = build_skill_matrix_chart(analyzed_records, is_dark=is_dark)
+            if matrix_fig is not None:
+                st.markdown("### Skill evidence matrix")
+                st.caption(
+                    "Shows which confirmed required ([Req]) and preferred ([Pref]) skills "
+                    "were evidenced per candidate."
+                )
+                st.plotly_chart(
+                    matrix_fig, width="stretch", config={"displayModeBar": False}
+                )
+
+            st.markdown("### Batch export")
+            batch_json = json.dumps(
+                {
+                    "data_label": "Extracted CV evidence (batch)",
+                    "decision_mode": "decision_support_only",
+                    "job": jd_payload,
+                    "candidates": [
+                        {
+                            "candidate_summary": rec["candidate_summary"],
+                            "source_file": rec["source_file"],
+                            "matching_result": rec["matching_result"],
+                            "explainability_report": rec["explainability_report"],
+                        }
+                        for rec in analyzed_records
+                    ],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            batch_csv = build_batch_evidence_csv(analyzed_records)
+            b_json_col, b_csv_col = st.columns(2)
+            with b_json_col:
+                st.download_button(
+                    "Download all candidates JSON",
+                    data=batch_json,
+                    file_name="batch_evidence_report.json",
+                    mime="application/json",
+                    key="batch_download_json",
+                    use_container_width=True,
+                )
+            with b_csv_col:
+                st.download_button(
+                    "Download all candidates CSV",
+                    data=batch_csv,
+                    file_name="batch_evidence_report.csv",
+                    mime="text/csv",
+                    key="batch_download_csv",
+                    use_container_width=True,
+                )
+
+        with detail_tab:
+            option_labels = [
+                f"{rec['matching_result'].get('candidate_id') or 'N/A'} · "
+                f"{rec['source_file']} ({rec['profile'].get('status', 'unknown')})"
+                for rec in analyzed_records
+            ]
+            selected_index = st.selectbox(
+                "Select candidate to inspect",
+                range(len(analyzed_records)),
+                format_func=lambda idx: option_labels[idx],
+                key="selected_candidate_index",
+            )
+            _render_candidate_dashboard(
+                analyzed_records[selected_index],
+                mode=mode,
+                is_dark=is_dark,
+                key_prefix=f"detail_{selected_index}",
+            )

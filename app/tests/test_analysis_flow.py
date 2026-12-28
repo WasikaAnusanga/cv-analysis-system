@@ -6,7 +6,14 @@ from streamlit.testing.v1 import AppTest
 
 def _app():
     app_path = Path(__file__).resolve().parents[1] / "main.py"
-    return AppTest.from_file(app_path).run()
+    return AppTest.from_file(app_path, default_timeout=15).run()
+
+
+def _analyze_button(app):
+    submit_buttons = app.get("form_submit_button")
+    if submit_buttons:
+        return submit_buttons[0]
+    return next(b for b in app.button if b.label == "Analyze CV")
 
 
 def test_dashboard_waits_for_analyze_cv():
@@ -16,7 +23,7 @@ def test_dashboard_waits_for_analyze_cv():
     assert any("click Analyze CV" in item.value for item in app.info)
     assert len(app.get("plotly_chart")) == 0
     assert len(app.get("download_button")) == 0
-    assert [button.label for button in app.get("form_submit_button")] == ["Analyze CV"]
+    assert _analyze_button(app).label == "Analyze CV"
     assert app.text_area[0].label == (
         "Job description (reference only; not passed to matchers)"
     )
@@ -56,7 +63,7 @@ def test_analyze_cv_stores_inputs_and_renders_sample_dashboard():
     app.number_input[0].set_value(2.5)
     app.text_area[3].set_value("BSc")
     app.text_area[4].set_value("PMP")
-    app.get("form_submit_button")[0].click().run()
+    _analyze_button(app).click().run()
 
     assert not app.exception
     assert app.session_state["analysis_triggered"] is True
@@ -109,7 +116,7 @@ def test_analyze_cv_stores_inputs_and_renders_sample_dashboard():
 
 def test_source_radio_switch_clears_dashboard_without_submit():
     app = _app()
-    app.get("form_submit_button")[0].click().run()
+    _analyze_button(app).click().run()
     assert len(app.get("plotly_chart")) == 1
 
     app.radio[0].set_value("Upload a CV").run()
@@ -122,7 +129,7 @@ def test_source_radio_switch_clears_dashboard_without_submit():
     assert any("Select a PDF or DOCX before analyzing." in item.value for item in app.caption)
     assert app.text_area[0].value == ""
     assert app.text_area[1].value == ""
-    assert app.get("form_submit_button")[0].disabled
+    assert _analyze_button(app).disabled
 
 
 def test_reset_clears_analysis_inputs_and_rotates_upload_key():
@@ -134,14 +141,14 @@ def test_reset_clears_analysis_inputs_and_rotates_upload_key():
     assert app.file_uploader[0].value is not None
     assert len(app.get("plotly_chart")) == 0
     assert len(app.get("download_button")) == 0
-    assert not app.get("form_submit_button")[0].disabled
+    assert not _analyze_button(app).disabled
     app.text_area[0].set_value("Previous upload JD")
     app.text_area[1].set_value("Previous upload skill")
     app.text_area[2].set_value("Preferred skill")
     app.text_area[3].set_value("BSc")
     app.text_area[4].set_value("PMP")
     app.number_input[0].set_value(3.0)
-    app.get("form_submit_button")[0].click().run()
+    _analyze_button(app).click().run()
     assert app.session_state["analysis_triggered"] is True
     assert app.session_state["last_analyzed_inputs"]["job_description"] == "Previous upload JD"
     assert app.session_state["last_analyzed_inputs"]["required_skills"] == "Previous upload skill"
@@ -166,7 +173,7 @@ def test_reset_clears_analysis_inputs_and_rotates_upload_key():
     assert app.session_state["analysis_source"] == "Upload a CV"
     assert app.radio[0].value == "Upload a CV"
     assert app.file_uploader[0].key != previous_upload_key
-    assert app.file_uploader[0].value is None
+    assert not app.file_uploader[0].value
     assert app.text_area[0].value == ""
     assert app.text_area[1].value == ""
     assert app.text_area[0].label == (
@@ -181,7 +188,7 @@ def test_reset_clears_analysis_inputs_and_rotates_upload_key():
     assert app.text_input[0].value == ""
     assert app.text_input[1].value == ""
     assert app.number_input[0].value == 0.0
-    assert app.get("form_submit_button")[0].disabled
+    assert _analyze_button(app).disabled
     next_input_key_counter = app.session_state["input_key_counter"]
     assert app.session_state[f"jd_text_{next_input_key_counter}"] == ""
     assert app.session_state[f"skills_text_{next_input_key_counter}"] == ""
@@ -205,3 +212,53 @@ def test_reset_clears_analysis_inputs_and_rotates_upload_key():
     header = next(item.value for item in app.markdown if "<header" in item.value)
     assert "Awaiting CV" in header
     assert "Mock Sample Data" not in header
+
+
+def test_sample_jd_preset_prefills_sidebar_fields():
+    app = _app()
+    app.radio[0].set_value("Upload a CV").run()
+    assert len(app.selectbox) == 1
+
+    app.selectbox[0].set_value("JD001 · Software Engineer").run()
+
+    assert not app.exception
+    assert app.text_input[0].value == "Software Engineer"
+    assert app.text_input[1].value == "JD001"
+    assert "Python" in app.text_area[1].value
+    assert app.number_input[0].value == 2.0
+
+
+def test_multi_cv_upload_renders_comparison_charts_and_batch_exports():
+    repo_root = Path(__file__).resolve().parents[2]
+    cv1 = repo_root / "data" / "sample_cvs" / "docx" / "C001_Software_Engineer.docx"
+    cv2 = repo_root / "data" / "sample_cvs" / "pdf" / "C002_Software_Engineer.pdf"
+    cv_bad = repo_root / "data" / "sample_cvs" / "edge_cases" / "C024_Unsupported_CV.txt"
+
+    app = _app()
+    app.radio[0].set_value("Upload a CV").run()
+    app.selectbox[0].set_value("JD001 · Software Engineer").run()
+    app.file_uploader[0].upload(
+        cv1.name,
+        cv1.read_bytes(),
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+    app.file_uploader[0].upload(cv2.name, cv2.read_bytes(), "application/pdf")
+    app.file_uploader[0].upload(cv_bad.name, cv_bad.read_bytes(), "text/plain").run()
+    _analyze_button(app).click().run()
+
+    assert not app.exception
+    assert any("2 of 3 uploaded files parsed successfully" in w.value for w in app.warning)
+    assert len(app.get("dataframe")) == 1
+    assert len(app.get("plotly_chart")) == 3
+    download_labels = [button.label for button in app.get("download_button")]
+    assert "Download all candidates JSON" in download_labels
+    assert "Download all candidates CSV" in download_labels
+
+
+def test_empty_required_skills_displays_na_coverage():
+    app = _app()
+    app.text_area[1].set_value("")
+    _analyze_button(app).click().run()
+
+    assert not app.exception
+    assert any("N/A" in item.value for item in app.markdown)

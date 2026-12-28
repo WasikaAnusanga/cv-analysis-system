@@ -1,10 +1,11 @@
-"""Theme-aware presentation and export helpers for the dashboard."""
+"""Theme-aware presentation, visualisation, and export helpers for the dashboard."""
 
 import csv
 import html
 from io import StringIO
 from typing import Any
 
+import plotly.graph_objects as go
 import streamlit as st
 
 
@@ -325,6 +326,101 @@ def render_analysis_warnings(
             st.caption("No matching or explainability warnings.")
 
 
+def _write_payload_rows(
+    writer: Any,
+    payload: dict[str, Any],
+    include_source_file: bool = False,
+) -> None:
+    """Write row-per-evidence CSV entries for a single analyzed candidate payload."""
+    matching = payload["matching_result"]
+    report = payload["explainability_report"]
+    matching_coverage = matching.get("coverage") or {}
+    source_file = payload.get("source_file") or "N/A"
+    wrote_row = False
+
+    def make_row(
+        skill_type: str,
+        skill: str,
+        evidence_status: str,
+        section: str,
+        excerpt: str,
+        explanation: str,
+        coverage_value: Any,
+    ) -> list[Any]:
+        row: list[Any] = [
+            payload["data_label"],
+            matching.get("candidate_id") or "N/A",
+        ]
+        if include_source_file:
+            row.append(source_file)
+        row.extend(
+            [
+                matching.get("job_id") or "N/A",
+                matching.get("job_title") or "N/A",
+                matching.get("cv_status") or "N/A",
+                skill_type,
+                skill,
+                evidence_status,
+                section,
+                excerpt,
+                explanation,
+                coverage_value,
+                matching_coverage.get("decision_mode", "N/A"),
+            ]
+        )
+        return row
+
+    for skill_type, coverage_key in (
+        ("required", "required_skill_coverage"),
+        ("preferred", "preferred_skill_coverage"),
+    ):
+        skill_group = report.get(f"{skill_type}_skills") or {}
+        coverage_value = matching_coverage.get(coverage_key, "N/A")
+        for item in skill_group.get("evidenced") or []:
+            evidence_items = item.get("evidence") or []
+            if not evidence_items:
+                evidence_items = [{"section": "", "text": ""}]
+            for evidence in evidence_items:
+                writer.writerow(
+                    make_row(
+                        skill_type,
+                        item.get("skill", "N/A"),
+                        item.get("evidence_status", "N/A"),
+                        evidence.get("section", ""),
+                        evidence.get("text", ""),
+                        "",
+                        coverage_value,
+                    )
+                )
+                wrote_row = True
+        for gap in skill_group.get("not_evidenced") or []:
+            writer.writerow(
+                make_row(
+                    skill_type,
+                    gap.get("skill", "N/A"),
+                    gap.get("status", "N/A"),
+                    "",
+                    "",
+                    gap.get("explanation", ""),
+                    coverage_value,
+                )
+            )
+            wrote_row = True
+
+    if not wrote_row:
+        writer.writerow(
+            make_row(
+                "N/A",
+                "N/A",
+                "N/A",
+                "",
+                "",
+                "",
+                "N/A",
+            )
+        )
+
+
 def build_evidence_csv(payload: dict[str, Any]) -> str:
     """Build a row-per-evidence CSV from matching and explainability results."""
     output = StringIO()
@@ -346,76 +442,304 @@ def build_evidence_csv(payload: dict[str, Any]) -> str:
             "decision_mode",
         ]
     )
-    matching = payload["matching_result"]
-    report = payload["explainability_report"]
-    matching_coverage = matching.get("coverage") or {}
-    wrote_row = False
-
-    for skill_type, coverage_key in (
-        ("required", "required_skill_coverage"),
-        ("preferred", "preferred_skill_coverage"),
-    ):
-        skill_group = report.get(f"{skill_type}_skills") or {}
-        coverage_value = matching_coverage.get(coverage_key, "N/A")
-        for item in skill_group.get("evidenced") or []:
-            evidence_items = item.get("evidence") or []
-            if not evidence_items:
-                evidence_items = [{"section": "", "text": ""}]
-            for evidence in evidence_items:
-                writer.writerow(
-                    [
-                        payload["data_label"],
-                        matching.get("candidate_id") or "N/A",
-                        matching.get("job_id") or "N/A",
-                        matching.get("job_title") or "N/A",
-                        matching.get("cv_status") or "N/A",
-                        skill_type,
-                        item.get("skill", "N/A"),
-                        item.get("evidence_status", "N/A"),
-                        evidence.get("section", ""),
-                        evidence.get("text", ""),
-                        "",
-                        coverage_value,
-                        matching_coverage.get("decision_mode", "N/A"),
-                    ]
-                )
-                wrote_row = True
-        for gap in skill_group.get("not_evidenced") or []:
-            writer.writerow(
-                [
-                    payload["data_label"],
-                    matching.get("candidate_id") or "N/A",
-                    matching.get("job_id") or "N/A",
-                    matching.get("job_title") or "N/A",
-                    matching.get("cv_status") or "N/A",
-                    skill_type,
-                    gap.get("skill", "N/A"),
-                    gap.get("status", "N/A"),
-                    "",
-                    "",
-                    gap.get("explanation", ""),
-                    coverage_value,
-                    matching_coverage.get("decision_mode", "N/A"),
-                ]
-            )
-            wrote_row = True
-
-    if not wrote_row:
-        writer.writerow(
-            [
-                payload["data_label"],
-                matching.get("candidate_id") or "N/A",
-                matching.get("job_id") or "N/A",
-                matching.get("job_title") or "N/A",
-                matching.get("cv_status") or "N/A",
-                "N/A",
-                "N/A",
-                "N/A",
-                "",
-                "",
-                "",
-                "N/A",
-                matching_coverage.get("decision_mode", "N/A"),
-            ]
-        )
+    _write_payload_rows(writer, payload, include_source_file=False)
     return output.getvalue()
+
+
+def build_batch_evidence_csv(payloads: list[dict[str, Any]]) -> str:
+    """Build a combined row-per-evidence CSV across multiple analyzed candidates."""
+    output = StringIO()
+    writer = csv.writer(output)
+    writer.writerow(
+        [
+            "data_label",
+            "candidate_id",
+            "source_file",
+            "job_id",
+            "job_title",
+            "cv_status",
+            "skill_type",
+            "skill",
+            "evidence_status",
+            "source_section",
+            "evidence_excerpt",
+            "explanation",
+            "coverage",
+            "decision_mode",
+        ]
+    )
+    for payload in payloads:
+        _write_payload_rows(writer, payload, include_source_file=True)
+    return output.getvalue()
+
+
+def format_coverage_percent(value: Any) -> str:
+    """Format a coverage ratio as a percentage string or preserve 'N/A'."""
+    return f"{value:.0%}" if isinstance(value, (int, float)) else str(value)
+
+
+def build_single_skill_chart(
+    required_evidenced: list[str],
+    required_gaps: list[str],
+    preferred_evidenced: list[str],
+    preferred_gaps: list[str],
+    is_dark: bool = False,
+) -> go.Figure:
+    """Build the single-candidate horizontal skill coverage bar chart."""
+    counts = [
+        len(required_evidenced),
+        len(required_gaps),
+        len(preferred_evidenced),
+        len(preferred_gaps),
+    ]
+    labels = [
+        "Required · evidenced",
+        "Required · not evidenced",
+        "Preferred · evidenced",
+        "Preferred · not evidenced",
+    ]
+    chart_color = "#e2e8f0" if is_dark else "#334155"
+    figure = go.Figure(
+        go.Bar(
+            x=counts,
+            y=labels,
+            orientation="h",
+            marker=dict(color=["#21856f", "#d39a36", "#21856f", "#d39a36"]),
+            text=counts,
+            textposition="outside",
+            cliponaxis=False,
+        )
+    )
+    figure.update_layout(
+        height=190,
+        margin=dict(l=12, r=40, t=8, b=34),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=chart_color, size=11),
+        showlegend=False,
+        xaxis=dict(
+            title="Number of skills",
+            range=[0, max(1, max(counts, default=0)) * 1.3],
+            dtick=1,
+            showgrid=True,
+            gridcolor="rgba(128, 128, 128, 0.18)",
+            zeroline=False,
+        ),
+        yaxis=dict(title=None, autorange="reversed", showgrid=False),
+    )
+    return figure
+
+
+def build_comparison_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build descriptive comparison rows across analyzed candidates (no ranking)."""
+    rows: list[dict[str, Any]] = []
+    for record in records:
+        profile = record["profile"]
+        summary = record["candidate_summary"]
+        matching = record["matching_result"]
+        coverage = matching.get("coverage") or {}
+        req_total = coverage.get("confirmed_required_count", 0)
+        req_ev = coverage.get("evidenced_required_count", 0)
+        pref_total = coverage.get("confirmed_preferred_count", 0)
+        pref_ev = coverage.get("evidenced_preferred_count", 0)
+        rows.append(
+            {
+                "Candidate ID": matching.get("candidate_id") or summary.get("Candidate", "N/A"),
+                "Source file": record.get("source_file") or profile.get("source_file") or "N/A",
+                "Parse status": profile.get("status", "unknown"),
+                "Role": summary.get("Role", "N/A"),
+                "Experience": summary.get("Experience", "N/A"),
+                "Education": summary.get("Education", "N/A"),
+                "Required coverage": format_coverage_percent(
+                    coverage.get("required_skill_coverage", "N/A")
+                ),
+                "Required evidenced": f"{req_ev} / {req_total}",
+                "Preferred coverage": format_coverage_percent(
+                    coverage.get("preferred_skill_coverage", "N/A")
+                ),
+                "Preferred evidenced": f"{pref_ev} / {pref_total}",
+                "Certifications": summary.get("Certifications", "N/A"),
+            }
+        )
+    return rows
+
+
+def build_comparison_coverage_chart(
+    records: list[dict[str, Any]],
+    is_dark: bool = False,
+) -> go.Figure:
+    """Build a grouped bar chart comparing evidenced and not-evidenced skill counts."""
+    chart_color = "#e2e8f0" if is_dark else "#334155"
+    candidate_labels = [
+        f"{rec['matching_result'].get('candidate_id') or 'N/A'}"
+        for rec in records
+    ]
+    req_ev = [
+        len(rec["matching_result"].get("evidenced_required_skills") or [])
+        for rec in records
+    ]
+    req_gap = [
+        len(rec["matching_result"].get("not_evidenced_required_skills") or [])
+        for rec in records
+    ]
+    pref_ev = [
+        len(rec["matching_result"].get("evidenced_preferred_skills") or [])
+        for rec in records
+    ]
+    pref_gap = [
+        len(rec["matching_result"].get("not_evidenced_preferred_skills") or [])
+        for rec in records
+    ]
+
+    figure = go.Figure(
+        data=[
+            go.Bar(
+                name="Required · evidenced",
+                x=candidate_labels,
+                y=req_ev,
+                marker_color="#21856f",
+                text=req_ev,
+                textposition="auto",
+            ),
+            go.Bar(
+                name="Required · not evidenced",
+                x=candidate_labels,
+                y=req_gap,
+                marker_color="#d39a36",
+                text=req_gap,
+                textposition="auto",
+            ),
+            go.Bar(
+                name="Preferred · evidenced",
+                x=candidate_labels,
+                y=pref_ev,
+                marker_color="#3b82f6",
+                text=pref_ev,
+                textposition="auto",
+            ),
+            go.Bar(
+                name="Preferred · not evidenced",
+                x=candidate_labels,
+                y=pref_gap,
+                marker_color="#94a3b8",
+                text=pref_gap,
+                textposition="auto",
+            ),
+        ]
+    )
+    figure.update_layout(
+        barmode="group",
+        height=300,
+        margin=dict(l=16, r=16, t=28, b=36),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=chart_color, size=11),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+        yaxis=dict(
+            title="Number of skills",
+            dtick=1,
+            showgrid=True,
+            gridcolor="rgba(128, 128, 128, 0.18)",
+            zeroline=False,
+        ),
+        xaxis=dict(title="Candidate ID", showgrid=False),
+    )
+    return figure
+
+
+def build_skill_matrix_chart(
+    records: list[dict[str, Any]],
+    is_dark: bool = False,
+) -> go.Figure | None:
+    """Build a candidate-by-skill evidence matrix for confirmed JD skills."""
+    if not records:
+        return None
+    sample_matching = records[0]["matching_result"]
+    req_skills = list(sample_matching.get("confirmed_required_skills") or [])
+    pref_skills = list(sample_matching.get("confirmed_preferred_skills") or [])
+
+    skill_rows: list[tuple[str, str]] = [
+        (skill, f"[Req] {skill}") for skill in req_skills
+    ]
+    req_cf = {s.casefold() for s in req_skills}
+    for skill in pref_skills:
+        if skill.casefold() not in req_cf:
+            skill_rows.append((skill, f"[Pref] {skill}"))
+
+    if not skill_rows:
+        return None
+
+    candidate_labels = [
+        str(rec["matching_result"].get("candidate_id") or "N/A")
+        for rec in records
+    ]
+    z_values: list[list[float]] = []
+    hover_text: list[list[str]] = []
+
+    for skill, label in skill_rows:
+        z_row: list[float] = []
+        text_row: list[str] = []
+        skill_cf = skill.casefold()
+        for rec in records:
+            matching = rec["matching_result"]
+            cid = matching.get("candidate_id") or "N/A"
+            status = rec["profile"].get("status", "unknown")
+            evidenced_set = {
+                s.casefold()
+                for s in (
+                    list(matching.get("evidenced_required_skills") or [])
+                    + list(matching.get("evidenced_preferred_skills") or [])
+                )
+            }
+            if status != "success":
+                z_row.append(0.5)
+                text_row.append(f"{cid} · {label}: CV {status} (not matched)")
+            elif skill_cf in evidenced_set:
+                z_row.append(1.0)
+                text_row.append(f"{cid} · {label}: Evidenced")
+            else:
+                z_row.append(0.0)
+                text_row.append(f"{cid} · {label}: Not evidenced")
+        z_values.append(z_row)
+        hover_text.append(text_row)
+
+    chart_color = "#e2e8f0" if is_dark else "#334155"
+    y_labels = [label for _, label in skill_rows]
+    cell_labels = [
+        [
+            "Evidenced" if v == 1.0 else ("Skipped" if v == 0.5 else "Not evidenced")
+            for v in row
+        ]
+        for row in z_values
+    ]
+    figure = go.Figure(
+        data=go.Heatmap(
+            z=z_values,
+            x=candidate_labels,
+            y=y_labels,
+            text=cell_labels,
+            texttemplate="%{text}",
+            hovertext=hover_text,
+            hoverinfo="text",
+            zmin=0.0,
+            zmax=1.0,
+            colorscale=[
+                [0.0, "rgba(211, 154, 54, 0.28)"],
+                [0.5, "rgba(148, 163, 184, 0.28)"],
+                [1.0, "rgba(33, 133, 111, 0.35)"],
+            ],
+            showscale=False,
+            xgap=2,
+            ygap=2,
+        )
+    )
+    figure.update_layout(
+        height=max(200, 38 * len(skill_rows) + 70),
+        margin=dict(l=16, r=16, t=16, b=36),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=chart_color, size=11),
+        yaxis=dict(autorange="reversed", showgrid=False),
+        xaxis=dict(title="Candidate ID", showgrid=False),
+    )
+    return figure

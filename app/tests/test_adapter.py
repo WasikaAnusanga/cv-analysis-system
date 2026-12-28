@@ -2,9 +2,18 @@ import csv
 from io import StringIO
 from unittest.mock import patch
 
-from app.adapter import analyze_candidate, parse_required_skills
+from app.adapter import (
+    analyze_candidate,
+    build_candidate_summary,
+    load_sample_jds,
+    parse_required_skills,
+)
 from app.components.presentation import (
+    build_batch_evidence_csv,
+    build_comparison_coverage_chart,
+    build_comparison_rows,
     build_evidence_csv,
+    build_skill_matrix_chart,
     render_analysis_warnings,
     render_explainability_report,
     render_reference_context,
@@ -174,3 +183,92 @@ def test_confirmed_skill_pills_use_confirmed_tone():
         render_skill_pills(["Python", "SQL"], "confirmed")
 
     assert "skill-pill confirmed" in markdown.call_args.args[0]
+
+
+def test_load_sample_jds_loads_repository_presets():
+    presets = load_sample_jds()
+    assert len(presets) >= 5
+    assert presets[0]["job_id"] == "JD001"
+    assert "Python" in presets[0]["required_skills"]
+
+
+def test_build_candidate_summary_uses_evidenced_years_and_na_fallbacks():
+    summary = build_candidate_summary(
+        {
+            "candidate_id": "C010",
+            "experience": [{"job_title": "Data Analyst"}],
+            "education": [{"degree": "BSc Statistics"}],
+            "total_experience_years": 2.5,
+            "total_experience_evidence": [{"section": "experience", "text": "2022-2025"}],
+            "certifications": ["PL-300"],
+        }
+    )
+    assert summary == {
+        "Candidate": "C010",
+        "Role": "Data Analyst",
+        "Experience": "2.5 years",
+        "Education": "BSc Statistics",
+        "Location": "N/A",
+        "Certifications": "PL-300",
+    }
+
+    fallback_summary = build_candidate_summary({"candidate_id": "C011"})
+    assert fallback_summary["Experience"] == "N/A"
+    assert fallback_summary["Role"] == "N/A"
+
+
+def test_batch_comparison_and_csv_export_across_multiple_candidates():
+    res1 = _analysis()
+    profile2 = {
+        "candidate_id": "C002",
+        "source_file": "C002.pdf",
+        "status": "failed",
+        "skills": [],
+        "skill_evidence": {},
+        "warnings": ["Corrupted PDF"],
+    }
+    jd = {
+        "job_id": "JD-01",
+        "job_title": "Analyst",
+        "required_skills": ["Python", "Tableau"],
+        "preferred_skills": ["SQL", "Excel"],
+    }
+    res2 = analyze_candidate(profile2, jd, jd["required_skills"], jd["preferred_skills"])
+    records = [
+        {
+            "profile": {"candidate_id": "C001", "source_file": "C001.docx", "status": "success"},
+            "candidate_summary": build_candidate_summary({"candidate_id": "C001"}),
+            "data_label": "Extracted CV evidence",
+            "source_file": "C001.docx",
+            "matching_result": res1["matching"],
+            "explainability_report": res1["explainability"],
+        },
+        {
+            "profile": profile2,
+            "candidate_summary": build_candidate_summary(profile2),
+            "data_label": "Extracted CV evidence",
+            "source_file": "C002.pdf",
+            "matching_result": res2["matching"],
+            "explainability_report": res2["explainability"],
+        },
+    ]
+
+    rows = build_comparison_rows(records)
+    assert len(rows) == 2
+    assert rows[0]["Candidate ID"] == "C001"
+    assert rows[0]["Required coverage"] == "50%"
+    assert rows[1]["Parse status"] == "failed"
+    assert rows[1]["Required coverage"] == "0%"
+
+    bar_fig = build_comparison_coverage_chart(records)
+    assert len(bar_fig.data) == 4
+    assert list(bar_fig.data[0].x) == ["C001", "C002"]
+
+    matrix_fig = build_skill_matrix_chart(records)
+    assert matrix_fig is not None
+    assert list(matrix_fig.data[0].x) == ["C001", "C002"]
+
+    csv_text = build_batch_evidence_csv(records)
+    csv_rows = list(csv.DictReader(StringIO(csv_text)))
+    assert {row["candidate_id"] for row in csv_rows} == {"C001", "C002"}
+    assert {row["source_file"] for row in csv_rows} == {"C001.docx", "C002.pdf"}
