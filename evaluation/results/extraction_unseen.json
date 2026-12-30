@@ -1,0 +1,41 @@
+{
+  "cases": 10,
+  "tp": 12,
+  "fp": 2,
+  "fn": 4,
+  "precision": 0.8571,
+  "recall": 0.75,
+  "f1": 0.8,
+  "errors": [
+    {
+      "id": "U02",
+      "missed": [],
+      "extra": [
+        "Microsoft Excel"
+      ]
+    },
+    {
+      "id": "U05",
+      "missed": [
+        "Power BI"
+      ],
+      "extra": []
+    },
+    {
+      "id": "U07",
+      "missed": [],
+      "extra": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "U08",
+      "missed": [
+        "Requirements Gathering",
+        "Stakeholder Management",
+        "UML"
+      ],
+      "extra": []
+    }
+  ]
+}
