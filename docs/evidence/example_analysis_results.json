@@ -1,0 +1,1220 @@
+{
+  "C001_JD001": {
+    "matching": {
+      "candidate_id": "C001",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Object-Oriented Programming"
+      ],
+      "evidenced_required_skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Object-Oriented Programming"
+      ],
+      "not_evidenced_required_skills": [],
+      "confirmed_preferred_skills": [
+        "Docker",
+        "AWS",
+        "Agile Development",
+        "Unit Testing"
+      ],
+      "evidenced_preferred_skills": [
+        "Docker",
+        "Unit Testing"
+      ],
+      "not_evidenced_preferred_skills": [
+        "AWS",
+        "Agile Development"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 6,
+        "missing_required_count": 0,
+        "required_skill_coverage": 1.0,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 2,
+        "preferred_skill_coverage": 0.5,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "warnings": []
+    },
+    "explainability": {
+      "candidate_id": "C001",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Programming Languages: Python, Java"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Developed and maintained web applications using Python and Java."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Java",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Programming Languages: Python, Java"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Developed and maintained web applications using Python and Java."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Database Management: SQL, MySQL"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Used SQL queries to retrieve and manage application data."
+              },
+              {
+                "section": "projects",
+                "text": "Implemented REST APIs and SQL database integration."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Git",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Version Control: Git, GitHub"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Collaborated with developers using Git for version control."
+              },
+              {
+                "section": "projects",
+                "text": "Used Git for collaborative development."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "REST APIs",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "API Development: REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Designed and integrated REST APIs for internal applications."
+              },
+              {
+                "section": "projects",
+                "text": "Implemented REST APIs and SQL database integration."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Object-Oriented Programming",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Software Development: Object-Oriented Programming"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": []
+      },
+      "preferred_skills": {
+        "evidenced": [
+          {
+            "skill": "Docker",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Docker, Unit Testing"
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Unit Testing",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Docker, Unit Testing"
+              },
+              {
+                "section": "experience",
+                "text": "Participated in code reviews and unit testing."
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "AWS",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Agile Development",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 1.0,
+        "preferred_skill_coverage": 0.5
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "summary": "The candidate has evidenced 6 required skills and has 0 required skills without evidence.",
+      "warnings": [],
+      "decision_mode": "decision_support_only"
+    }
+  },
+  "C001_JD002": {
+    "matching": {
+      "candidate_id": "C001",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "SQL",
+        "Microsoft Excel",
+        "Python",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "evidenced_required_skills": [
+        "SQL",
+        "Python"
+      ],
+      "not_evidenced_required_skills": [
+        "Microsoft Excel",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "confirmed_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Statistical Analysis",
+        "Data Visualisation"
+      ],
+      "evidenced_preferred_skills": [],
+      "not_evidenced_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Statistical Analysis",
+        "Data Visualisation"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 2,
+        "missing_required_count": 4,
+        "required_skill_coverage": 0.3333,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 0,
+        "preferred_skill_coverage": 0.0,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "warnings": []
+    },
+    "explainability": {
+      "candidate_id": "C001",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Database Management: SQL, MySQL"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Used SQL queries to retrieve and manage application data."
+              },
+              {
+                "section": "projects",
+                "text": "Implemented REST APIs and SQL database integration."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Programming Languages: Python, Java"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience developing web applications and REST APIs. Skilled in Python, Java, SQL, Git, and object-oriented programming. Experienced in collaborating with development teams, writing maintainable code, and supporting software testing."
+              },
+              {
+                "section": "experience",
+                "text": "Developed and maintained web applications using Python and Java."
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Microsoft Excel",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Cleaning",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Analysis",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Power BI",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "preferred_skills": {
+        "evidenced": [],
+        "not_evidenced": [
+          {
+            "skill": "Tableau",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Pandas",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Statistical Analysis",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Visualisation",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 0.3333,
+        "preferred_skill_coverage": 0.0
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "summary": "The candidate has evidenced 2 required skills and has 4 required skills without evidence.",
+      "warnings": [],
+      "decision_mode": "decision_support_only"
+    }
+  },
+  "C002_JD001": {
+    "matching": {
+      "candidate_id": "C002",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Object-Oriented Programming"
+      ],
+      "evidenced_required_skills": [
+        "Python",
+        "SQL",
+        "REST APIs"
+      ],
+      "not_evidenced_required_skills": [
+        "Java",
+        "Git",
+        "Object-Oriented Programming"
+      ],
+      "confirmed_preferred_skills": [
+        "Docker",
+        "AWS",
+        "Agile Development",
+        "Unit Testing"
+      ],
+      "evidenced_preferred_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "not_evidenced_preferred_skills": [
+        "Agile Development",
+        "Unit Testing"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 3,
+        "missing_required_count": 3,
+        "required_skill_coverage": 0.5,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 2,
+        "preferred_skill_coverage": 0.5,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "warnings": [
+        "No certifications extracted."
+      ]
+    },
+    "explainability": {
+      "candidate_id": "C002",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python, SQL, REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience. Skilled in Python, SQL and REST APIs."
+              },
+              {
+                "section": "experience",
+                "text": "- Built automation scripts and application features using Python."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python, SQL, REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience. Skilled in Python, SQL and REST APIs."
+              },
+              {
+                "section": "experience",
+                "text": "- Wrote SQL queries to retrieve and manage data."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "REST APIs",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python, SQL, REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience. Skilled in Python, SQL and REST APIs."
+              },
+              {
+                "section": "projects",
+                "text": "- Built a small prototype and documented the work, using REST APIs."
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Java",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Git",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Object-Oriented Programming",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "preferred_skills": {
+        "evidenced": [
+          {
+            "skill": "Docker",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Docker, AWS"
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "AWS",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Docker, AWS"
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Agile Development",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Unit Testing",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 0.5,
+        "preferred_skill_coverage": 0.5
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "summary": "The candidate has evidenced 3 required skills and has 3 required skills without evidence.",
+      "warnings": [
+        "No certifications extracted."
+      ],
+      "decision_mode": "decision_support_only"
+    }
+  },
+  "C002_JD002": {
+    "matching": {
+      "candidate_id": "C002",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "SQL",
+        "Microsoft Excel",
+        "Python",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "evidenced_required_skills": [
+        "SQL",
+        "Python"
+      ],
+      "not_evidenced_required_skills": [
+        "Microsoft Excel",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "confirmed_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Statistical Analysis",
+        "Data Visualisation"
+      ],
+      "evidenced_preferred_skills": [],
+      "not_evidenced_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Statistical Analysis",
+        "Data Visualisation"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 2,
+        "missing_required_count": 4,
+        "required_skill_coverage": 0.3333,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 0,
+        "preferred_skill_coverage": 0.0,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "warnings": [
+        "No certifications extracted."
+      ]
+    },
+    "explainability": {
+      "candidate_id": "C002",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python, SQL, REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience. Skilled in Python, SQL and REST APIs."
+              },
+              {
+                "section": "experience",
+                "text": "- Wrote SQL queries to retrieve and manage data."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python, SQL, REST APIs"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 2 years of experience. Skilled in Python, SQL and REST APIs."
+              },
+              {
+                "section": "experience",
+                "text": "- Built automation scripts and application features using Python."
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Microsoft Excel",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Cleaning",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Analysis",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Power BI",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "preferred_skills": {
+        "evidenced": [],
+        "not_evidenced": [
+          {
+            "skill": "Tableau",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Pandas",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Statistical Analysis",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Data Visualisation",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 0.3333,
+        "preferred_skill_coverage": 0.0
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "summary": "The candidate has evidenced 2 required skills and has 4 required skills without evidence.",
+      "warnings": [
+        "No certifications extracted."
+      ],
+      "decision_mode": "decision_support_only"
+    }
+  },
+  "C004_JD001": {
+    "matching": {
+      "candidate_id": "C004",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Object-Oriented Programming"
+      ],
+      "evidenced_required_skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "REST APIs",
+        "Object-Oriented Programming"
+      ],
+      "not_evidenced_required_skills": [
+        "Git"
+      ],
+      "confirmed_preferred_skills": [
+        "Docker",
+        "AWS",
+        "Agile Development",
+        "Unit Testing"
+      ],
+      "evidenced_preferred_skills": [
+        "Docker"
+      ],
+      "not_evidenced_preferred_skills": [
+        "AWS",
+        "Agile Development",
+        "Unit Testing"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 5,
+        "missing_required_count": 1,
+        "required_skill_coverage": 0.8333,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 1,
+        "preferred_skill_coverage": 0.25,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 3.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "warnings": []
+    },
+    "explainability": {
+      "candidate_id": "C004",
+      "job_id": "JD001",
+      "job_title": "Software Engineer",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 3 years of experience. Skilled in Python, Java and SQL."
+              },
+              {
+                "section": "experience",
+                "text": "- Built automation scripts and application features using Python."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Java",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 3 years of experience. Skilled in Python, Java and SQL."
+              },
+              {
+                "section": "experience",
+                "text": "- Developed backend modules in Java."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              },
+              {
+                "section": "summary",
+                "text": "Software Engineer with 3 years of experience. Skilled in Python, Java and SQL."
+              },
+              {
+                "section": "experience",
+                "text": "- Wrote SQL queries to retrieve and manage data."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "REST APIs",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              },
+              {
+                "section": "experience",
+                "text": "- Designed and integrated RESTful APIs for internal systems."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Object-Oriented Programming",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Git",
+            "status": "not_evidenced",
+            "explanation": "This skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "preferred_skills": {
+        "evidenced": [
+          {
+            "skill": "Docker",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Python | Java | SQL | RESTful APIs | OOP | Docker"
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "AWS",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Agile Development",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          },
+          {
+            "skill": "Unit Testing",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 0.8333,
+        "preferred_skill_coverage": 0.25
+      },
+      "reference_context": {
+        "minimum_experience_years": 2,
+        "cv_total_experience_years": 3.0,
+        "education_requirements": [
+          "Bachelor's degree in Computer Science, Software Engineering, Information Technology, or a related field"
+        ],
+        "preferred_certifications": [
+          "AWS Certified Cloud Practitioner"
+        ]
+      },
+      "summary": "The candidate has evidenced 5 required skills and has 1 required skills without evidence.",
+      "warnings": [],
+      "decision_mode": "decision_support_only"
+    }
+  },
+  "C005_JD002": {
+    "matching": {
+      "candidate_id": "C005",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "confirmed_required_skills": [
+        "SQL",
+        "Microsoft Excel",
+        "Python",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "evidenced_required_skills": [
+        "SQL",
+        "Microsoft Excel",
+        "Python",
+        "Data Cleaning",
+        "Data Analysis",
+        "Power BI"
+      ],
+      "not_evidenced_required_skills": [],
+      "confirmed_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Statistical Analysis",
+        "Data Visualisation"
+      ],
+      "evidenced_preferred_skills": [
+        "Tableau",
+        "Pandas",
+        "Data Visualisation"
+      ],
+      "not_evidenced_preferred_skills": [
+        "Statistical Analysis"
+      ],
+      "coverage": {
+        "confirmed_required_count": 6,
+        "evidenced_required_count": 6,
+        "missing_required_count": 0,
+        "required_skill_coverage": 1.0,
+        "confirmed_preferred_count": 4,
+        "evidenced_preferred_count": 3,
+        "preferred_skill_coverage": 0.75,
+        "decision_mode": "decision_support_only"
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "warnings": []
+    },
+    "explainability": {
+      "candidate_id": "C005",
+      "job_id": "JD002",
+      "job_title": "Data Analyst",
+      "cv_status": "success",
+      "required_skills": {
+        "evidenced": [
+          {
+            "skill": "SQL",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "SQL, Microsoft Excel, Python"
+              },
+              {
+                "section": "summary",
+                "text": "Data Analyst with 2 years of experience. Skilled in SQL, Microsoft Excel and Python."
+              },
+              {
+                "section": "experience",
+                "text": "Wrote SQL queries to retrieve and manage data."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Microsoft Excel",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "SQL, Microsoft Excel, Python"
+              },
+              {
+                "section": "summary",
+                "text": "Data Analyst with 2 years of experience. Skilled in SQL, Microsoft Excel and Python."
+              },
+              {
+                "section": "experience",
+                "text": "Built reports and pivot tables in Microsoft Excel."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Python",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "SQL, Microsoft Excel, Python"
+              },
+              {
+                "section": "summary",
+                "text": "Data Analyst with 2 years of experience. Skilled in SQL, Microsoft Excel and Python."
+              },
+              {
+                "section": "experience",
+                "text": "Built automation scripts and application features using Python."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Data Cleaning",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Tools & Methods: Data Cleaning, Data Analysis, Power BI"
+              },
+              {
+                "section": "experience",
+                "text": "Performed Data Cleaning to resolve missing and inconsistent records."
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Data Analysis",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Tools & Methods: Data Cleaning, Data Analysis, Power BI"
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Power BI",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Tools & Methods: Data Cleaning, Data Analysis, Power BI"
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": []
+      },
+      "preferred_skills": {
+        "evidenced": [
+          {
+            "skill": "Tableau",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Pandas, Tableau, Data Visualisation"
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Pandas",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Pandas, Tableau, Data Visualisation"
+              }
+            ],
+            "evidence_status": "evidenced"
+          },
+          {
+            "skill": "Data Visualisation",
+            "evidence": [
+              {
+                "section": "skills",
+                "text": "Additional Skills: Pandas, Tableau, Data Visualisation"
+              }
+            ],
+            "evidence_status": "evidenced"
+          }
+        ],
+        "not_evidenced": [
+          {
+            "skill": "Statistical Analysis",
+            "status": "not_evidenced",
+            "explanation": "This preferred skill was not evidenced in the candidate's CV."
+          }
+        ]
+      },
+      "coverage": {
+        "required_skill_coverage": 1.0,
+        "preferred_skill_coverage": 0.75
+      },
+      "reference_context": {
+        "minimum_experience_years": 1,
+        "cv_total_experience_years": 2.0,
+        "education_requirements": [
+          "Bachelor's degree in Data Science, Statistics, Information Technology, Computer Science, Mathematics, or a related field"
+        ],
+        "preferred_certifications": [
+          "Microsoft Certified: Power BI Data Analyst Associate",
+          "Google Data Analytics Professional Certificate"
+        ]
+      },
+      "summary": "The candidate has evidenced 6 required skills and has 0 required skills without evidence.",
+      "warnings": [],
+      "decision_mode": "decision_support_only"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parser_status_counts": {
+    "success": 20,
+    "empty": 1,
+    "failed": 4
+  },
+  "parser_status_matches": 25,
+  "parser_files": 25,
+  "matching_pairs": 32,
+  "pair_types": {
+    "own-role": 20,
+    "cross-role": 12
+  },
+  "required_skill_metrics": {
+    "tp": 99,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "not_evidenced_skill_metrics": {
+    "tp": 93,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "exact_pair_matches": 32,
+  "exact_coverage_matches": 32,
+  "matched_required_skill_evidence_items": 99,
+  "evidence_items_missing": 0,
+  "scope": "Synthetic fixtures already used during development; not independent or held-out evaluation."
+}
