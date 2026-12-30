@@ -1,0 +1,65 @@
+{
+  "U01": {
+    "file": "U01.docx",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "Docker"
+    ]
+  },
+  "U02": {
+    "file": "U02.pdf",
+    "skills": []
+  },
+  "U03": {
+    "file": "U03.docx",
+    "skills": []
+  },
+  "U04": {
+    "file": "U04.pdf",
+    "skills": [
+      "Python"
+    ]
+  },
+  "U05": {
+    "file": "U05.docx",
+    "skills": [
+      "Microsoft Excel",
+      "Power BI",
+      "Data Cleaning"
+    ]
+  },
+  "U06": {
+    "file": "U06.pdf",
+    "skills": [
+      "Scikit-learn",
+      "Pandas"
+    ]
+  },
+  "U07": {
+    "file": "U07.docx",
+    "skills": [
+      "SQL"
+    ]
+  },
+  "U08": {
+    "file": "U08.pdf",
+    "skills": [
+      "Requirements Gathering",
+      "Stakeholder Management",
+      "UML"
+    ]
+  },
+  "U09": {
+    "file": "U09.docx",
+    "skills": [
+      "Onboarding",
+      "Microsoft Word"
+    ]
+  },
+  "U10": {
+    "file": "U10.pdf",
+    "skills": []
+  }
+}
